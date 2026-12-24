@@ -8,6 +8,7 @@ import { parseQuickAdd } from "../src/engine/quickadd.js";
 import { parseDate } from "../src/engine/util.js";
 import { checkComponents } from "../src/engine/workspace.js";
 import { verify } from "../src/verify.js";
+import { checkWebhookUrl, privateAddress } from "../src/engine/netguard.js";
 
 // Wednesday 2026-12-16, 15:00 UTC
 const NOW = new Date("2026-12-16T15:00:00Z");
@@ -127,6 +128,25 @@ describe("engine", () => {
     expect(await app.call("task_get", { id: t.id }, agent)).toBeTruthy();
     const direct = (await app.call("task_delete", { id: t.id }, owner)) as any;
     expect(direct.deleted).toBe(t.id);
+  });
+
+  it("an agent cannot skip approval by sending __approved itself", async () => {
+    const t = (await app.call("task_create", { project: "API", title: "Keep me" }, agent)) as any;
+    const forged = (await app.call("task_delete", { id: t.id, __approved: "apr_forged" }, agent)) as any;
+    expect(forged.pending_approval).toMatch(/^apr_/);
+    expect(await app.call("task_get", { id: t.id }, agent)).toBeTruthy();
+    const done = (await app.engine.decideApproval(owner, forged.pending_approval, true)) as any;
+    expect(done.status).toBe("executed");
+    await expect(app.call("task_get", { id: t.id }, agent)).rejects.toThrow();
+  });
+
+  it("import keeps only known columns", async () => {
+    // the forged column name is dropped, so SQLite complains about the missing field, not about syntax
+    expect(() => app.ws.importAll(owner, { format: "kavalo-export", tasks: [{ id: "tsk_x1", "title) VALUES (1); --": "x" }] } as any)).toThrow(/NOT NULL/);
+    const res = app.ws.importAll(owner, { format: "kavalo-export", tasks: ["junk", null, { title: "no id" }] } as any) as any;
+    expect(res.imported.tasks).toBe(0);
+    const round = app.ws.importAll(owner, app.ws.exportAll() as any) as any;
+    expect(round.imported.tasks).toBe(0);
   });
 
   it("agents cannot approve their own requests", async () => {
@@ -468,5 +488,20 @@ describe("hosted accounts: teams, deletion, usage ledger, backups", () => {
       delete process.env.KAVALO_ADMIN_PASSWORD;
       rmSync(home, { recursive: true, force: true });
     }
+  });
+});
+
+describe("webhook targets on the hosted service", () => {
+  afterEach(() => { delete process.env.KAVALO_ACCOUNTS; });
+  it("refuses local and private addresses", () => {
+    process.env.KAVALO_ACCOUNTS = "1";
+    for (const u of ["http://example.com/h", "https://127.0.0.1/h", "https://localhost/h", "https://10.0.0.5/h", "https://169.254.169.254/latest", "https://[::1]/h", "https://192.168.1.2/h"])
+      expect(() => checkWebhookUrl(new URL(u)), u).toThrow();
+    expect(() => checkWebhookUrl(new URL("https://example.com/hooks"))).not.toThrow();
+    expect(privateAddress("::ffff:127.0.0.1")).toBe(true);
+    expect(privateAddress("8.8.8.8")).toBe(false);
+  });
+  it("leaves self-hosted installs alone", () => {
+    expect(() => checkWebhookUrl(new URL("http://localhost:3000/hook"))).not.toThrow();
   });
 });

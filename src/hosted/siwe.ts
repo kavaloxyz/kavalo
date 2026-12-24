@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { KavaloError } from "../engine/util.js";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { keccak_256 } from "@noble/hashes/sha3.js";
 
@@ -68,7 +69,7 @@ export class SiweIssuer {
   /** The exact EIP-4361 text the wallet will show and sign. */
   issue(opts: { domain: string; uri: string; address: string; chainId: number; statement?: string }): { message: string; nonce: string } {
     this.sweep();
-    if (this.pending.size > 20_000) throw new Error("too many pending sign-ins");
+    if (this.pending.size > 20_000) throw new KavaloError("Too many sign-ins in progress. Try again in a few minutes.", "rate_limited");
     const nonce = randomBytes(12).toString("hex");
     const now = new Date();
     const exp = new Date(now.getTime() + this.ttlMs);

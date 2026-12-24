@@ -90,7 +90,7 @@
     if (!state.project || !state.projects.some((p) => p.key === state.project)) state.project = state.projects[0]?.key || "";
   }
   const projectSelect = (id = "proj-sel") =>
-    `<select id="${id}" class="field" style="width:auto;min-width:200px">${state.projects.map((p) => `<option value="${p.key}" ${p.key === state.project ? "selected" : ""}>${esc(p.key)} · ${esc(p.name)}</option>`).join("")}</select>`;
+    `<select id="${id}" class="field" style="width:auto;min-width:200px">${state.projects.map((p) => `<option value="${esc(p.key)}" ${p.key === state.project ? "selected" : ""}>${esc(p.key)} · ${esc(p.name)}</option>`).join("")}</select>`;
   function bindProjectSelect(rerender) {
     const s = $("#proj-sel");
     if (s)
@@ -195,7 +195,7 @@
   const taskCard = (t) => `<div class="tcard" draggable="true" data-task="${esc(t.id)}">
       <div class="tid"><span>${esc(t.id)}</span>${t.overdue ? '<span class="pill red">overdue</span>' : t.due ? `<span>${fmtDay(t.due)}</span>` : ""}</div>
       <div class="tt">${esc(t.title)}</div>
-      <div class="meta"><span class="pill pri-${esc(t.priority)}">${esc(t.priority)}</span>${t.estimate != null ? `<span class="pill">${t.estimate}p</span>` : ""}${t.blocked ? '<span class="pill red">blocked</span>' : ""}${t.labels.slice(0, 2).map((l) => `<span class="pill">#${esc(l)}</span>`).join("")}${t.assignee ? avatar(t.assignee, t.assignee_name) : ""}</div></div>`;
+      <div class="meta"><span class="pill pri-${esc(t.priority)}">${esc(t.priority)}</span>${t.estimate != null ? `<span class="pill">${esc(t.estimate)}p</span>` : ""}${t.blocked ? '<span class="pill red">blocked</span>' : ""}${t.labels.slice(0, 2).map((l) => `<span class="pill">#${esc(l)}</span>`).join("")}${t.assignee ? avatar(t.assignee, t.assignee_name) : ""}</div></div>`;
 
   function bindDnD() {
     let dragId = null;
@@ -269,7 +269,7 @@
         <span>Status</span><select class="field" id="d-status">${Object.keys(STATUS_LABEL).map((s) => `<option value="${s}" ${s === t.status ? "selected" : ""}>${STATUS_LABEL[s]}</option>`).join("")}</select>
         <span>Priority</span><select class="field" id="d-pri">${["urgent", "high", "medium", "low"].map((p) => `<option ${p === t.priority ? "selected" : ""}>${p}</option>`).join("")}</select>
         <span>Assignee</span><select class="field" id="d-asg"><option value="">Unassigned</option>${state.members.map((m) => `<option value="${esc(m.handle)}" ${m.handle === t.assignee ? "selected" : ""}>${esc(m.name)}</option>`).join("")}</select>
-        <span>Estimate</span><input class="field" id="d-est" type="number" value="${t.estimate ?? ""}">
+        <span>Estimate</span><input class="field" id="d-est" type="number" value="${esc(t.estimate ?? "")}">
         <span>Due</span><input class="field" id="d-due" value="${esc(t.due ?? "")}" placeholder="fri, +3d, YYYY-MM-DD">
         <span>Sprint</span><span>${esc(t.sprint ?? "—")}</span>
         <span>Labels</span><input class="field" id="d-labels" value="${esc(t.labels.join(", "))}">
@@ -384,7 +384,7 @@
         </div></div>
         <div class="card" style="margin-top:16px"><h3>At risk in this sprint</h3>${rep.at_risk.map(riskRow).join("") || '<div class="muted">Nothing at risk.</div>'}</div>` : ""}
       <div class="card" style="margin-top:16px;padding:0;overflow:hidden"><table><thead><tr><th>Sprint</th><th>Dates</th><th>Status</th><th>Points</th><th>Progress</th></tr></thead><tbody>
-        ${sprints.map((s) => `<tr><td><b>${esc(s.name)}</b><div class="muted" style="font-size:12px">${esc(s.goal)}</div></td><td>${s.start ? fmtDay(s.start) : "—"} → ${s.end ? fmtDay(s.end) : "—"}</td><td><span class="pill ${s.status === "active" ? "blue" : s.status === "closed" ? "green" : ""}">${s.status}</span></td><td>${s.status === "closed" ? `${s.completed_points}/${s.committed_points}` : `${s.done_points}/${s.points}`}</td><td><div class="progress"><i style="width:${s.status === "closed" && s.committed_points ? Math.round((s.completed_points / s.committed_points) * 100) : s.progress}%"></i></div></td></tr>`).join("") || '<tr><td class="muted">No sprints yet.</td></tr>'}
+        ${sprints.map((s) => `<tr><td><b>${esc(s.name)}</b><div class="muted" style="font-size:12px">${esc(s.goal)}</div></td><td>${s.start ? fmtDay(s.start) : "—"} → ${s.end ? fmtDay(s.end) : "—"}</td><td><span class="pill ${s.status === "active" ? "blue" : s.status === "closed" ? "green" : ""}">${esc(s.status)}</span></td><td>${s.status === "closed" ? `${s.completed_points}/${s.committed_points}` : `${s.done_points}/${s.points}`}</td><td><div class="progress"><i style="width:${s.status === "closed" && s.committed_points ? Math.round((s.completed_points / s.committed_points) * 100) : s.progress}%"></i></div></td></tr>`).join("") || '<tr><td class="muted">No sprints yet.</td></tr>'}
       </tbody></table></div>`;
     bindProjectSelect(() => views.sprints());
     $("#sp-new").onclick = async () => {

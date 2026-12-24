@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /admin
+Disallow: /api/
+Disallow: /mcp
+
+Sitemap: https://kavalo.xyz/sitemap.xml

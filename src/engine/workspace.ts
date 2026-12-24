@@ -4,6 +4,7 @@ import { Engine, type Actor } from "./engine.js";
 import { applyQuery, parseQuery, type QueryContext } from "./query.js";
 import { parseQuickAdd } from "./quickadd.js";
 import { KavaloError, OPEN_STATUSES, PRIORITIES, PRIORITY_RANK, STATUSES, addDays, daysBetween, id, isoDate, parseDate } from "./util.js";
+import { checkWebhookUrl } from "./netguard.js";
 
 export interface TaskInput {
   project?: string;
@@ -1030,6 +1031,7 @@ export class Workspace {
         throw new KavaloError("That is not a URL.", "bad_request");
       }
       if (!["http:", "https:"].includes(u.protocol)) throw new KavaloError("Webhooks must be http(s).", "bad_request");
+      checkWebhookUrl(u);
       const secret = `whsec_${randomBytes(18).toString("base64url")}`;
       const row = { id: id("whk"), url: u.toString(), events: input.events?.length ? input.events : ["*"], secret, active: 1, created_at: this.engine.now() };
       this.engine.ins("webhooks", row);
@@ -1091,11 +1093,16 @@ export class Workspace {
       if (mode === "replace") for (const t of [...tables].reverse()) for (const r of this.db.all(t, `SELECT id FROM ${t}`)) if (!(t === "members" && r.id === this.engine.owner().id)) this.engine.del(t, r.id);
       for (const t of tables) {
         let n = 0;
-        for (const r of (data[t] as Row[]) ?? []) {
+        const cols = (this.db.all("_", `PRAGMA table_info(${t})`) as Row[]).map((c) => String(c.name));
+        const rows = Array.isArray(data[t]) ? (data[t] as Row[]) : [];
+        for (const r of rows) {
+          if (!r || typeof r !== "object" || typeof r.id !== "string") continue;
           if (this.db.byId(t, r.id)) continue;
           if (t === "members" && this.db.get("members", "SELECT id FROM members WHERE handle = ?", r.handle)) continue;
           if (t === "projects" && this.project(r.key)) continue;
-          this.engine.ins(t, r);
+          const clean: Row = {};
+          for (const c of cols) if (c in r) clean[c] = r[c];
+          this.engine.ins(t, clean);
           n++;
         }
         counts[t] = n;

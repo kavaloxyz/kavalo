@@ -2,6 +2,7 @@ import { EventEmitter } from "node:events";
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import { Db, type Row } from "./db.js";
 import { KavaloError, addDays, id, nowIso, redact } from "./util.js";
+import { assertPublicTarget, hostedMode } from "./netguard.js";
 
 export type Scope = "read" | "write" | "admin";
 
@@ -59,7 +60,7 @@ export const DEFAULT_POLICY: ApprovalPolicy = {
   expire_hours: 48,
 };
 
-export type Executor = (tool: string, args: any, actor: Actor) => Promise<unknown>;
+export type Executor = (tool: string, args: any, actor: Actor, approved?: string) => Promise<unknown>;
 
 export const SYSTEM: Actor = { id: "system", name: "Kavalo", handle: "system", kind: "system", via: "cli", scopes: ["read", "write", "admin"], projects: null };
 
@@ -319,7 +320,7 @@ export class Engine {
         kind: (requester?.kind as Actor["kind"]) ?? "agent", via: "approval", scopes: ["read", "write", "admin"], projects: null,
       };
       try {
-        const result = await this.executor(a.action, { ...(a.payload as object), __approved: approvalId }, actor);
+        const result = await this.executor(a.action, { ...(a.payload as object) }, actor, approvalId);
         this.db.update("approvals", approvalId, { status: "executed", result: { ok: true, value: result ?? null } });
         this.emit("approval.executed", { id: approvalId, action: a.action });
       } catch (e) {
@@ -458,8 +459,10 @@ export class Engine {
       let status: number | null = null;
       let error: string | null = null;
       try {
+        await assertPublicTarget(h.url);
         const res = await fetch(h.url, {
           method: "POST",
+          redirect: hostedMode() ? "manual" : "follow",
           headers: { "content-type": "application/json", "x-kavalo-event": ev.type, "x-kavalo-signature": `sha256=${sig}`, "user-agent": "kavalo-mcp-webhooks" },
           body,
           signal: AbortSignal.timeout(5000),

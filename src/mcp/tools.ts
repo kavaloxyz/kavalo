@@ -9,6 +9,8 @@ export interface Ctx {
   ws: Workspace;
   insights: Insights;
   actor: Actor;
+  /** Set only by the engine when a person approved this exact call. Never read from client input. */
+  approved?: string;
 }
 
 export interface ToolDef {
@@ -435,7 +437,7 @@ export async function invoke(name: string, rawArgs: unknown, ctx: Ctx): Promise<
   const tool = TOOL_MAP.get(name);
   if (!tool) throw new KavaloError(`No tool "${name}".`, "not_found", "GET /api/v1/meta/tools lists them.");
   const raw = (rawArgs ?? {}) as Record<string, unknown>;
-  const approved = typeof raw.__approved === "string" ? raw.__approved : null;
+  const approved = ctx.approved ?? null;
   const parsed = z.object(tool.input).safeParse(raw);
   if (!parsed.success) {
     const msg = parsed.error.issues.map((i) => `${i.path.join(".") || "input"}: ${i.message}`).join("; ");

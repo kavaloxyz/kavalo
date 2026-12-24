@@ -33,16 +33,16 @@ export class Kavalo {
     this.insights = new Insights(this.ws);
     this.assistant = new Assistant(this);
     this.engine.owner();
-    this.engine.setExecutor((tool, args, actor) => this.call(tool, args, actor));
+    this.engine.setExecutor((tool, args, actor, approved) => this.call(tool, args, actor, approved));
     if (opts.demo) seedDemo(this.engine);
   }
 
-  ctx(actor: Actor): Ctx {
-    return { engine: this.engine, ws: this.ws, insights: this.insights, actor };
+  ctx(actor: Actor, approved?: string): Ctx {
+    return { engine: this.engine, ws: this.ws, insights: this.insights, actor, approved };
   }
 
-  call(tool: string, args: unknown, actor: Actor = SYSTEM): Promise<unknown> {
-    return invoke(tool, args, this.ctx(actor));
+  call(tool: string, args: unknown, actor: Actor = SYSTEM, approved?: string): Promise<unknown> {
+    return invoke(tool, args, this.ctx(actor, approved));
   }
 
   close() {

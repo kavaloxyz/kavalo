@@ -4,7 +4,7 @@ import { z } from "zod";
 import { KavaloError } from "../engine/util.js";
 import { TOOLS, invoke, type Ctx } from "./tools.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 export const INSTRUCTIONS = `You are connected to Kavalo, a product workspace (projects, tasks, sprints, design canvas, meetings, telemetry) that a team also uses in a live console.
 Start with workspace_overview. Task ids look like MOB-12; project keys like MOB.

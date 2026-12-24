@@ -49,7 +49,13 @@ function cookie(req: Request, name: string): string | undefined {
   const raw = req.headers.cookie ?? "";
   for (const part of raw.split(";")) {
     const [k, ...v] = part.trim().split("=");
-    if (k === name) return decodeURIComponent(v.join("="));
+    if (k === name) {
+      try {
+        return decodeURIComponent(v.join("="));
+      } catch {
+        return undefined;
+      }
+    }
   }
   return undefined;
 }
@@ -304,7 +310,9 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
 
   // ───────────── REST ─────────────
   const api = express.Router();
-  api.use(express.json({ limit: "5mb" }));
+  const jsonSmall = express.json({ limit: "512kb" });
+  const jsonLarge = express.json({ limit: "5mb" });
+  api.use((req, res, next) => (req.path === "/import" ? jsonLarge : jsonSmall)(req, res, next));
 
   api.get("/meta/tools", (_req, res) => res.json(toolMeta()));
   api.get("/meta/info", (_req, res) =>
@@ -354,7 +362,7 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
 
   // console-only administration
   api.get("/tokens", auth("console"), (req, res) => res.json(req.cad!.engine.tokens()));
-  api.post("/tokens", auth("console"), (req, res) => {
+  api.post("/tokens", auth("console"), ownerOnly, (req, res) => {
     try {
       const b = req.body ?? {};
       const scopes = (Array.isArray(b.scopes) ? b.scopes : ["read", "write"]).filter((s: string) => ["read", "write", "admin"].includes(s));
@@ -368,7 +376,7 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
       sendError(res, e);
     }
   });
-  api.delete("/tokens/:id", auth("console"), (req, res) => {
+  api.delete("/tokens/:id", auth("console"), ownerOnly, (req, res) => {
     try {
       req.cad!.engine.revokeToken(String(req.params.id));
       res.json({ ok: true });
@@ -549,6 +557,11 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
 
   // ───────────── web: landing, docs, console ─────────────
   http.get("/docs", (_req, res) => res.sendFile(join(WEB_DIR, "landing", "docs.html")));
+  const CONSOLE_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+  http.use("/app", (_req, res, next) => {
+    res.setHeader("Content-Security-Policy", CONSOLE_CSP);
+    next();
+  });
   http.get(["/app", "/app/"], (req, res) => {
     if (!isConsole(req)) {
       if (tenants) {
