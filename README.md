@@ -1,10 +1,15 @@
-<p align="center"><img src="web/landing/img/logo-512.png" width="120" alt="Kavalo"></p>
+<p align="center"><img src="brand/kavalo-banner.jpg" alt="Kavalo" width="100%"></p>
 
-# Kavalo
+<h1 align="center"><img src="brand/kavalo-logo.png" width="96" alt="Kavalo logo"><br>Kavalo</h1>
+
+<p align="center">
+  <a href="https://kavalo.xyz">Website</a> ·
+  <a href="https://kavalo.xyz/docs">Docs</a> ·
+  <a href="https://kavalo.xyz/board">Invite board</a> ·
+  <a href="LICENSE">MIT license</a>
+</p>
 
 One workspace for your team and your AI agents. Projects, tasks, sprints, a design canvas, meetings and reports, with 53 tools that any agent can call over MCP.
-
-Site: [kavalo.xyz](https://kavalo.xyz) · Docs: [kavalo.xyz/docs](https://kavalo.xyz/docs) · Invite board: [kavalo.xyz/board](https://kavalo.xyz/board)
 
 ## Why
 
