@@ -833,7 +833,7 @@
         ? `<h3 style="margin-top:16px">Team · wallets that can open this workspace</h3>
           ${acc.members.map((m) => `<div class="set-row"><div><b class="mono" style="font-size:12.5px">${esc(short(m.address))}</b><div class="muted" style="font-size:12px">${m.has_account ? "has signed in" : "has not signed in yet"} · added ${esc(m.added_at.slice(0, 10))}</div></div><button class="btn sm danger" data-unshare="${esc(m.address)}">Remove</button></div>`).join("") || '<div class="muted" style="font-size:13px">Only you so far. Add a teammate by wallet address: they sign in with that wallet and find this workspace under “Switch”.</div>'}
           <form id="share" class="row" style="margin-top:10px"><input class="field mono" name="address" placeholder="0x… teammate wallet" style="flex:1" required pattern="0x[0-9a-fA-F]{40}"><button class="btn lime">Add</button></form>
-          <p class="muted" style="font-size:12px;margin-top:6px">Teammates can work on tasks, sprints, canvas and meetings, approve agent requests and make their own agent tokens. Policy, import/export and team settings stay with you.</p>`
+          <p class="muted" style="font-size:12px;margin-top:6px">Teammates can work on tasks, sprints, canvas and meetings, and approve agent requests. Agent tokens, policy, import/export and team settings stay with you.</p>`
         : '<p class="muted" style="font-size:13px;margin-top:12px">You are a teammate in this workspace. Its owner manages policy, data and team access.</p>';
       cards.push(`<div class="card"><h3>Account · <span class="mono" style="font-size:13px">${esc(short(acc.address))}</span></h3>${ws}${team}</div>`);
       if (acc.invite) {

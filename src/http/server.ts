@@ -181,6 +181,7 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
     if (!pub.password || !passwordMatches(String(req.body?.password ?? ""), pub.password)) {
       const n = (f?.n ?? 0) + 1;
       failures.set(ip, { n, until: n >= 5 ? Date.now() + 10 * 60_000 : 0 });
+      if (failures.size > 10_000) failures.clear();
       res.status(401).type("html").send(signInPage(pub.password ? "Wrong password." : "Password sign-in is turned off on this server."));
       return;
     }
@@ -228,7 +229,7 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
   // ───────────── wallet sign-in (hosted mode): Sign-In with Ethereum, one workspace per wallet ─────────────
   const walletTries = new Map<string, { n: number; reset: number }>();
   const newAccounts = new Map<string, { n: number; reset: number }>();
-  const newAccountsPerIp = Number(process.env.KAVALO_NEW_ACCOUNTS_PER_IP) || 12;
+  const newAccountsPerIp = Number(process.env.KAVALO_NEW_ACCOUNTS_PER_IP) || 40;
   const tooMany = (req: Request) => {
     const ip = String(req.headers["x-real-ip"] ?? req.socket.remoteAddress ?? "?");
     const now = Date.now();
@@ -270,15 +271,17 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
       } catch (e) {
         throw new KavaloError((e as Error).message, "unauthorized");
       }
-      if (!tenants.account(address)) {
-        const ip = String(req.headers["x-real-ip"] ?? req.socket.remoteAddress ?? "?");
-        const now = Date.now();
-        const w = newAccounts.get(ip);
-        if (!w || w.reset < now) newAccounts.set(ip, { n: 1, reset: now + 86400_000 });
-        else if (++w.n > newAccountsPerIp) throw new KavaloError("Too many new workspaces from this network today. Try again tomorrow.", "rate_limited");
-        if (newAccounts.size > 50_000) newAccounts.clear();
-      }
+      const ip = String(req.headers["x-real-ip"] ?? req.socket.remoteAddress ?? "?");
+      const now = Date.now();
+      const isNew = !tenants.account(address);
+      const w = newAccounts.get(ip);
+      if (isNew && w && w.reset >= now && w.n >= newAccountsPerIp) throw new KavaloError("Too many new workspaces from this network today. Try again tomorrow.", "rate_limited");
       const { account, created } = tenants.accountFor(address, typeof req.body?.ref === "string" ? req.body.ref.slice(0, 42) : undefined);
+      if (created) {
+        if (!w || w.reset < now) newAccounts.set(ip, { n: 1, reset: now + 86400_000 });
+        else w.n++;
+        if (newAccounts.size > 50_000) for (const [k, v] of newAccounts) if (v.reset < now) newAccounts.delete(k);
+      }
       setSession(res, tenants.createSession(account.ws, account.address));
       res.json({ ok: true, address: account.address, created });
     } catch (e) {
@@ -457,18 +460,25 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
       sendError(res, new KavaloError("The assistant is not set up on this server.", "unavailable", "Set ANTHROPIC_API_KEY in the server environment and restart."));
       return;
     }
-    // hosted service: each wallet workspace gets a daily allowance, and the whole server has a ceiling
+    // hosted service: each wallet workspace gets a daily allowance, and the whole server has a ceiling.
+    // The check runs again before every model call, and a workspace runs one turn at a time, so parallel requests cannot outrun it.
+    let guard: (() => void) | undefined;
     if (tenants && req.wallet) {
       const perWs = Number(process.env.KAVALO_ASSISTANT_DAILY_USD) || 0.5;
       const perWsCalls = Number(process.env.KAVALO_ASSISTANT_DAILY_CALLS) || 150;
       const total = Number(process.env.KAVALO_ASSISTANT_TOTAL_DAILY_USD) || 25;
-      const s = tenants.spendToday(tenants.idOf(req.cad!));
-      if (s.ws_usd >= perWs || s.ws_requests >= perWsCalls) {
-        sendError(res, new KavaloError("This workspace has used today's assistant allowance. It resets at midnight UTC.", "rate_limited"));
-        return;
-      }
-      if (s.total_usd >= total) {
-        sendError(res, new KavaloError("The assistant is resting for today. Your agents over MCP keep working.", "rate_limited"));
+      const wsId = tenants.idOf(req.cad!);
+      const t = tenants;
+      guard = () => {
+        const s = t.spendToday(wsId);
+        if (s.ws_usd >= perWs || s.ws_requests >= perWsCalls) throw new KavaloError("This workspace has used today's assistant allowance. It resets at midnight UTC.", "rate_limited");
+        if (s.total_usd >= total) throw new KavaloError("The assistant is resting for today. Your agents over MCP keep working.", "rate_limited");
+      };
+      try {
+        if (req.cad!.assistant.busy) throw new KavaloError("The assistant is still working on the last message in this workspace.", "conflict");
+        guard();
+      } catch (e) {
+        sendError(res, e);
         return;
       }
     }
@@ -479,7 +489,7 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
     const abort = new AbortController();
     res.on("close", () => { if (!res.writableEnded) abort.abort(); });
     try {
-      await req.cad!.assistant.chat(req.body?.conversation ? String(req.body.conversation) : undefined, text, (ev) => res.write(JSON.stringify(ev) + "\n"), abort.signal);
+      await req.cad!.assistant.chat(req.body?.conversation ? String(req.body.conversation) : undefined, text, (ev) => res.write(JSON.stringify(ev) + "\n"), abort.signal, guard);
     } catch (e) {
       res.write(JSON.stringify({ type: "error", message: (e as Error).message }) + "\n");
     }

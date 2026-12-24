@@ -4,7 +4,7 @@ import { Engine, type Actor } from "./engine.js";
 import { applyQuery, parseQuery, type QueryContext } from "./query.js";
 import { parseQuickAdd } from "./quickadd.js";
 import { KavaloError, OPEN_STATUSES, PRIORITIES, PRIORITY_RANK, STATUSES, addDays, daysBetween, id, isoDate, parseDate } from "./util.js";
-import { checkWebhookUrl } from "./netguard.js";
+import { checkWebhookUrl, hostedMode } from "./netguard.js";
 
 export interface TaskInput {
   project?: string;
@@ -1032,6 +1032,7 @@ export class Workspace {
       }
       if (!["http:", "https:"].includes(u.protocol)) throw new KavaloError("Webhooks must be http(s).", "bad_request");
       checkWebhookUrl(u);
+      if (hostedMode() && (this.db.get("webhooks", "SELECT count(*) n FROM webhooks") as { n: number }).n >= 10) throw new KavaloError("A workspace can have up to 10 webhooks. Remove one first.", "bad_request");
       const secret = `whsec_${randomBytes(18).toString("base64url")}`;
       const row = { id: id("whk"), url: u.toString(), events: input.events?.length ? input.events : ["*"], secret, active: 1, created_at: this.engine.now() };
       this.engine.ins("webhooks", row);

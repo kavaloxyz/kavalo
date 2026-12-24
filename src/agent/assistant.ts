@@ -104,7 +104,7 @@ export class Assistant {
     this.conversations.delete(id);
   }
 
-  async chat(conversationId: string | undefined, text: string, emit: (ev: AssistantEvent) => void, signal?: AbortSignal): Promise<void> {
+  async chat(conversationId: string | undefined, text: string, emit: (ev: AssistantEvent) => void, signal?: AbortSignal, guard?: () => void): Promise<void> {
     const client = this.api();
     const [cid, conv] = this.conversation(conversationId);
     if (conv.busy) throw new KavaloError("This conversation is still working on the last message.", "conflict");
@@ -119,6 +119,7 @@ export class Assistant {
     let jsonRetries = 0;
     try {
       for (let step = 0; step < MAX_STEPS; step++) {
+        guard?.();
         const stream = client.beta.messages.stream(
           {
             model: ASSISTANT_MODEL,

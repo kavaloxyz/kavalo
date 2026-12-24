@@ -445,6 +445,23 @@ export async function invoke(name: string, rawArgs: unknown, ctx: Ctx): Promise<
   }
   const args = parsed.data;
   if (tool.approval && !approved && ctx.actor.kind !== "human" && ctx.actor.kind !== "system") {
+    // an approval runs with the approver's rights, so the caller must hold the rights to ask for it
+    const need = name.startsWith("webhook_") ? "admin" : "write";
+    if (!ctx.actor.scopes.includes(need) && !ctx.actor.scopes.includes("admin")) {
+      throw new KavaloError(`This token lacks the "${need}" scope needed for ${name}.`, "forbidden", "Create a token with that scope in the console (Connect).");
+    }
+    if (ctx.actor.projects) {
+      const a = args as { id?: string; project?: string };
+      if (name === "task_bulk_update" && !(a as { dry_run?: boolean }).dry_run) {
+        const n = ctx.ws.search({ ...ctx.actor, kind: "system", projects: null }, (a as unknown as { query: string }).query + " limit:500").total;
+        const mine = ctx.ws.search(ctx.actor, (a as unknown as { query: string }).query + " limit:500").total;
+        if (n !== mine) throw new KavaloError("This token is limited to some projects, and that query reaches tasks outside them.", "forbidden", "Add project:KEY to the query.");
+      } else if (name.startsWith("task_") && typeof a.id === "string") {
+        ctx.engine.assertProjectAccess(ctx.actor, ctx.ws.mustTask(a.id).project_id, false);
+      } else if (typeof a.project === "string" || name.startsWith("sprint_")) {
+        ctx.engine.assertProjectAccess(ctx.actor, ctx.ws.mustProject(a.project, ctx.actor).id, false);
+      }
+    }
     const summary = tool.approval(args, ctx);
     if (summary) {
       const a = ctx.engine.requestApproval(ctx.actor, name, args, summary);

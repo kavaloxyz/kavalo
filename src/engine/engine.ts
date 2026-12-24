@@ -335,8 +335,13 @@ export class Engine {
 
   createToken(opts: { name: string; scopes?: Scope[]; projects?: string[] | null; ratePerMin?: number; memberHandle?: string }): { token: string; id: string; member: Row } {
     const scopes = opts.scopes?.length ? opts.scopes : (["read", "write"] as Scope[]);
-    const handle = (opts.memberHandle ?? opts.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "agent";
+    const base = (opts.memberHandle ?? opts.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "agent";
+    let handle = base;
     let member = this.db.get("members", "SELECT * FROM members WHERE handle = ?", handle);
+    if (member && member.kind !== "agent") {
+      handle = `${base.slice(0, 26)}-agent`;
+      member = this.db.get("members", "SELECT * FROM members WHERE handle = ? AND kind = 'agent'", handle);
+    }
     if (!member) {
       member = { id: id("mem"), handle, name: opts.name, kind: "agent", role: "agent", title: "AI agent", color: "#2f5bea", capacity: 20, skills: [], created_at: this.now() };
       this.db.insert("members", member);
@@ -369,7 +374,7 @@ export class Engine {
     if (!m) return null;
     this.checkRate(t.id, t.rate_per_min);
     this.db.update("tokens", t.id, { last_used_at: this.now() });
-    return { id: m.id, name: m.name, handle: m.handle, kind: m.kind === "human" ? "human" : "agent", via, scopes: t.scopes, projects: t.projects, tokenId: t.id };
+    return { id: m.id, name: m.name, handle: m.handle, kind: "agent", via, scopes: t.scopes, projects: t.projects, tokenId: t.id };
   }
 
   owner(): Row {

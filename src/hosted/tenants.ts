@@ -136,7 +136,7 @@ export class Tenants {
       return { account: { ...found, last_seen_at: now }, created: false };
     }
     // a ceiling on brand-new workspaces per day keeps a flood of throwaway wallets from filling the disk
-    const cap = Number(process.env.KAVALO_SIGNUPS_PER_DAY) || 1500;
+    const cap = Number(process.env.KAVALO_SIGNUPS_PER_DAY) || 5000;
     if (this.signupsLastDay() >= cap) throw new KavaloError("New sign-ups are paused for a moment. Please try again later.", "rate_limited");
     const ws = "w_" + randomBytes(9).toString("hex");
     const app = new Kavalo({ home: join(this.home, "workspaces", ws), demo: true });

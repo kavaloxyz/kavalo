@@ -168,6 +168,31 @@ describe("engine", () => {
     await expect(app.call("task_create", { project: "WEB", title: "no" }, scoped)).rejects.toThrow(/limited to other projects/);
   });
 
+  it("a token never acts as a person, even when named after one", async () => {
+    const me = app.engine.owner();
+    const t = app.engine.createToken({ name: me.handle });
+    const actor = app.engine.actorForToken(t.token, "mcp")!;
+    expect(actor.kind).toBe("agent");
+    expect(actor.id).not.toBe(me.id);
+    const task = (await app.call("task_create", { project: "MOB", title: "Keep me" }, owner)) as any;
+    const r = (await app.call("task_delete", { id: task.id }, actor)) as any;
+    expect(r.pending_approval).toMatch(/^apr_/);
+    expect(app.ws.task(task.id)).toBeTruthy();
+  });
+
+  it("a token cannot ask for approval of something it has no right to do", async () => {
+    const web = (await app.call("task_create", { project: "WEB", title: "Secret title" }, owner)) as any;
+    const reader = app.engine.actorForToken(app.engine.createToken({ name: "Reader two", scopes: ["read"] }).token, "mcp")!;
+    await expect(app.call("task_delete", { id: web.id }, reader)).rejects.toThrow(/lacks the "write" scope/);
+    const writer = app.engine.actorForToken(app.engine.createToken({ name: "Writer", scopes: ["read", "write"] }).token, "mcp")!;
+    await expect(app.call("webhook_create", { url: "https://example.com/h" }, writer)).rejects.toThrow(/lacks the "admin" scope/);
+    const scoped = app.engine.actorForToken(app.engine.createToken({ name: "Scoped two", projects: [app.ws.project("MOB")!.id] }).token, "mcp")!;
+    await expect(app.call("task_delete", { id: web.id }, scoped)).rejects.toThrow(/limited to other projects/);
+    await expect(app.call("project_archive", { project: "WEB" }, scoped)).rejects.toThrow(/limited to other projects/);
+    const mine = (await app.call("task_create", { project: "MOB", title: "Mine to ask" }, scoped)) as any;
+    expect(((await app.call("task_delete", { id: mine.id }, scoped)) as any).pending_approval).toMatch(/^apr_/);
+  });
+
   it("read-only tokens cannot write", async () => {
     const t = app.engine.createToken({ name: "Reader", scopes: ["read"] });
     const reader = app.engine.actorForToken(t.token, "mcp")!;
