@@ -227,6 +227,8 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
 
   // ───────────── wallet sign-in (hosted mode): Sign-In with Ethereum, one workspace per wallet ─────────────
   const walletTries = new Map<string, { n: number; reset: number }>();
+  const newAccounts = new Map<string, { n: number; reset: number }>();
+  const newAccountsPerIp = Number(process.env.KAVALO_NEW_ACCOUNTS_PER_IP) || 12;
   const tooMany = (req: Request) => {
     const ip = String(req.headers["x-real-ip"] ?? req.socket.remoteAddress ?? "?");
     const now = Date.now();
@@ -267,6 +269,14 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
         address = siwe.verify(message, signature);
       } catch (e) {
         throw new KavaloError((e as Error).message, "unauthorized");
+      }
+      if (!tenants.account(address)) {
+        const ip = String(req.headers["x-real-ip"] ?? req.socket.remoteAddress ?? "?");
+        const now = Date.now();
+        const w = newAccounts.get(ip);
+        if (!w || w.reset < now) newAccounts.set(ip, { n: 1, reset: now + 86400_000 });
+        else if (++w.n > newAccountsPerIp) throw new KavaloError("Too many new workspaces from this network today. Try again tomorrow.", "rate_limited");
+        if (newAccounts.size > 50_000) newAccounts.clear();
       }
       const { account, created } = tenants.accountFor(address, typeof req.body?.ref === "string" ? req.body.ref.slice(0, 42) : undefined);
       setSession(res, tenants.createSession(account.ws, account.address));
@@ -447,6 +457,21 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
       sendError(res, new KavaloError("The assistant is not set up on this server.", "unavailable", "Set ANTHROPIC_API_KEY in the server environment and restart."));
       return;
     }
+    // hosted service: each wallet workspace gets a daily allowance, and the whole server has a ceiling
+    if (tenants && req.wallet) {
+      const perWs = Number(process.env.KAVALO_ASSISTANT_DAILY_USD) || 0.5;
+      const perWsCalls = Number(process.env.KAVALO_ASSISTANT_DAILY_CALLS) || 150;
+      const total = Number(process.env.KAVALO_ASSISTANT_TOTAL_DAILY_USD) || 25;
+      const s = tenants.spendToday(tenants.idOf(req.cad!));
+      if (s.ws_usd >= perWs || s.ws_requests >= perWsCalls) {
+        sendError(res, new KavaloError("This workspace has used today's assistant allowance. It resets at midnight UTC.", "rate_limited"));
+        return;
+      }
+      if (s.total_usd >= total) {
+        sendError(res, new KavaloError("The assistant is resting for today. Your agents over MCP keep working.", "rate_limited"));
+        return;
+      }
+    }
     // newline-delimited JSON, flushed per event (nginx: X-Accel-Buffering off)
     res.status(200).setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache");
@@ -534,9 +559,9 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
     const days = Math.min(90, Math.max(1, Number(req.query.days) || 7));
     res.json({ hosted: true, accounts: tenants.count(), alert_usd: Number(process.env.KAVALO_USAGE_ALERT_USD) || null, ...tenants.usageReport(days) });
   });
-  api.post("/admin/backup", auth("console"), serverOwner, (_req, res) => {
+  api.post("/admin/backup", auth("console"), serverOwner, async (_req, res) => {
     try {
-      res.json(tenants ? tenants.backup() : { skipped: "single workspace: copy the data folder" });
+      res.json(tenants ? await tenants.backup() : { skipped: "single workspace: copy the data folder" });
     } catch (e) {
       sendError(res, e);
     }

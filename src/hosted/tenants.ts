@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import type { AssistantUsage } from "../agent/assistant.js";
 import { Kavalo } from "../app.js";
 import type { KavaloEvent } from "../engine/engine.js";
+import { KavaloError } from "../engine/util.js";
 
 /**
  * Hosted mode: every wallet gets its own account and its own private workspace.
@@ -134,6 +135,9 @@ export class Tenants {
       this.db.prepare("UPDATE accounts SET last_seen_at = ? WHERE address = ?").run(now, a);
       return { account: { ...found, last_seen_at: now }, created: false };
     }
+    // a ceiling on brand-new workspaces per day keeps a flood of throwaway wallets from filling the disk
+    const cap = Number(process.env.KAVALO_SIGNUPS_PER_DAY) || 1500;
+    if (this.signupsLastDay() >= cap) throw new KavaloError("New sign-ups are paused for a moment. Please try again later.", "rate_limited");
     const ws = "w_" + randomBytes(9).toString("hex");
     const app = new Kavalo({ home: join(this.home, "workspaces", ws), demo: true });
     const owner = app.engine.owner();
@@ -143,6 +147,24 @@ export class Tenants {
     const by = typeof ref === "string" && /^0x[0-9a-f]{40}$/.test(ref.toLowerCase()) && ref.toLowerCase() !== a && this.account(ref) ? ref.toLowerCase() : null;
     this.db.prepare("INSERT INTO accounts (address, ws, created_at, last_seen_at, ref) VALUES (?, ?, ?, ?, ?)").run(a, ws, now, now, by);
     return { account: { address: a, ws, created_at: now, last_seen_at: now, ref: by, active: 0 }, created: true };
+  }
+
+  /** Accounts created in the last 24 hours. */
+  signupsLastDay(): number {
+    const since = new Date(Date.now() - 86400_000).toISOString();
+    return (this.db.prepare("SELECT count(*) n FROM accounts WHERE created_at >= ?").get(since) as { n: number }).n;
+  }
+
+  /** Today's estimated assistant spend: for one workspace, and for the whole server. */
+  spendToday(ws: string): { ws_usd: number; ws_requests: number; total_usd: number } {
+    const rows = this.db.prepare("SELECT * FROM usage WHERE day = ?").all(day()) as any[];
+    let ws_usd = 0, ws_requests = 0, total_usd = 0;
+    for (const r of rows) {
+      const usd = costUsd(r.model, r);
+      total_usd += usd;
+      if (r.ws === ws) { ws_usd += usd; ws_requests += r.requests; }
+    }
+    return { ws_usd, ws_requests, total_usd };
   }
 
   count(): number {
@@ -349,7 +371,7 @@ export class Tenants {
   }
 
   // ── backups: a consistent copy of every database, one folder per day, the last `keep` days kept ──
-  backup(dir = join(this.home, "backups"), keep = 14): { folder: string; files: number } {
+  async backup(dir = join(this.home, "backups"), keep = 14): Promise<{ folder: string; files: number }> {
     const folder = join(dir, day());
     mkdirSync(folder, { recursive: true });
     const into = (db: DatabaseSync, name: string) => {
@@ -367,6 +389,7 @@ export class Tenants {
       if (!existsSync(join(this.home, "workspaces", ws, "kavalo.db"))) continue;
       into(this.get(ws).engine.db.raw, `${ws}.db`);
       files++;
+      await new Promise((r) => setImmediate(r));
     }
     const days = readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
     for (const old of days.slice(0, Math.max(0, days.length - keep))) rmSync(join(dir, old), { recursive: true, force: true });
@@ -376,7 +399,7 @@ export class Tenants {
   private evict() {
     const max = this.opts.maxOpen ?? 40;
     if (this.open.size <= max) return;
-    const oldest = [...this.open.entries()].sort((a, b) => a[1].used - b[1].used).slice(0, this.open.size - max);
+    const oldest = [...this.open.entries()].filter(([, o]) => Date.now() - o.used > 30_000).sort((a, b) => a[1].used - b[1].used).slice(0, this.open.size - max);
     for (const [ws, o] of oldest) this.release(ws, o.app);
   }
 

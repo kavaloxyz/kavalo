@@ -195,9 +195,9 @@ async function main() {
       if (tenants) {
         console.log(`  Accounts  wallet sign-in on  ${c.dim(`(${tenants.count()} accounts)`)}`);
         // daily copy of every database, 14 days kept (KAVALO_BACKUP_DIR to put them elsewhere)
-        const runBackup = () => {
+        const runBackup = async () => {
           try {
-            const b = tenants.backup(process.env.KAVALO_BACKUP_DIR || undefined);
+            const b = await tenants.backup(process.env.KAVALO_BACKUP_DIR || undefined);
             console.log(`[backup] ${b.files} database(s) → ${b.folder}`);
           } catch (e) {
             console.error(`[backup] failed: ${(e as Error).message}`);

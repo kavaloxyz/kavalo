@@ -505,3 +505,32 @@ describe("webhook targets on the hosted service", () => {
     expect(() => checkWebhookUrl(new URL("http://localhost:3000/hook"))).not.toThrow();
   });
 });
+
+describe("hosted limits", () => {
+  it("counts today's assistant spend per workspace and caps new sign-ups", async () => {
+    const { Tenants } = await import("../src/hosted/tenants.js");
+    const { mkdtempSync, rmSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const dir = mkdtempSync(join(tmpdir(), "kav-lim-"));
+    const main = new Kavalo({ file: ":memory:" });
+    const tenants = new Tenants(dir, main);
+    try {
+      const a = tenants.accountFor("0x" + "a".repeat(40)).account;
+      tenants.recordUsage(a.ws, { model: "claude-sonnet-5-6", input: 1_000_000, output: 100_000, cache_read: 0, cache_write: 0 } as any);
+      const s = tenants.spendToday(a.ws);
+      expect(s.ws_requests).toBe(1);
+      expect(s.ws_usd).toBeGreaterThan(0);
+      expect(tenants.spendToday("w_other").ws_usd).toBe(0);
+      expect(s.total_usd).toBeCloseTo(s.ws_usd, 6);
+      process.env.KAVALO_SIGNUPS_PER_DAY = "1";
+      expect(() => tenants.accountFor("0x" + "b".repeat(40))).toThrow(/paused/);
+      expect(tenants.accountFor("0x" + "a".repeat(40)).created).toBe(false);
+    } finally {
+      delete process.env.KAVALO_SIGNUPS_PER_DAY;
+      (tenants as any).close?.();
+      main.close();
+      try { rmSync(dir, { recursive: true, force: true }); } catch {}
+    }
+  });
+});
