@@ -710,3 +710,7 @@ img { display: block; }
 @media (max-width: 1099.98px) and (max-height: 780px) {
   .knight.k-l { width: 17rem; margin: -5rem 0 -4.6rem; }
 }
+@media (max-width: 1099.98px) and (max-height: 680px) {
+  .knight.k-l { width: 13rem; margin: -4rem 0 -3.6rem; }
+  .sec.hero { padding-top: 9rem; }
+}
