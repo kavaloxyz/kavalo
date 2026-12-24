@@ -121,7 +121,8 @@
   let full = "";
   const fit = () => {
     if (!full) return;
-    addr.textContent = window.innerWidth < 640 && full.length > 20 ? full.slice(0, 8) + "…" + full.slice(-6) : full;
+    const w = window.innerWidth;
+    addr.textContent = full.length > 20 && w < 640 ? (w < 400 ? full.slice(0, 6) + "…" + full.slice(-4) : full.slice(0, 8) + "…" + full.slice(-6)) : full;
   };
   fetch("/api/v1/meta/info", { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : null))
@@ -131,14 +132,14 @@
       full = t.ca;
       bar.dataset.state = "live";
       addr.title = full;
-      if (t.chain) { chain.textContent = t.chain; chain.hidden = false; }
+      if (t.chain) { chain.textContent = t.chain; chain.hidden = false; bar.classList.add("has-chain"); }
       btn.disabled = false;
       const buy = document.getElementById("ca-buy");
       if (buy && t.buy && /^https:\/\//.test(t.buy)) {
         buy.href = t.buy;
         let host = ""; try { host = new URL(t.buy).hostname.replace(/^www\./, ""); } catch {}
         const on = buy.querySelector(".ca-buy-on");
-        if (on) on.textContent = /pons/i.test(host) ? " on Pons" : "";
+        if (on) on.textContent = "";
         buy.setAttribute("aria-label", "Buy the token" + (host ? " on " + host : "") + " (opens in a new tab)");
         buy.hidden = false;
       }
@@ -200,6 +201,9 @@
   el.innerHTML = "<i></i><span></span><b>Board ↗</b>";
   document.body.appendChild(el);
   const text = el.querySelector("span");
+  // on a phone the pill waits until the hero is scrolled past, so it never sits on the contract address or the buttons
+  const tuck = () => el.classList.toggle("tucked", window.innerWidth < 1100 && window.scrollY < window.innerHeight * 0.7);
+  window.addEventListener("scroll", tuck, { passive: true }); window.addEventListener("resize", tuck); tuck();
   const n = (v) => Number(v || 0).toLocaleString("en-US");
   const ago = (iso) => { const s = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 1000)); return s < 60 ? s + "s ago" : s < 3600 ? Math.round(s / 60) + "m ago" : Math.round(s / 3600) + "h ago"; };
   let p = null, turn = 0;

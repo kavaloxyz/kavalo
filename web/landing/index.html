@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="landing.css" />
+<link rel="stylesheet" href="landing.css?v=13" />
 </head>
 <body>
 <canvas id="bg3d" aria-hidden="true"></canvas>
@@ -67,11 +67,6 @@
   <p class="hero-sub">Kavalo unites interface design, team workflows, and AI automation<br />in one calm, high-craft product workspace.</p>
   <div class="hand" style="left:117rem;top:40.6rem;transform:rotate(3deg)">ship calmly</div>
   <svg class="hand-arrow" style="left:116rem;top:34.6rem;width:5rem;height:5.6rem" viewBox="0 0 50 56"><path d="M44 54C46 30 30 10 6 4M14 1L5 4l6 8" /></svg>
-  <div class="hero-ctas">
-    <a class="pill green big" href="https://github.com/kavaloxyz/kavalo" target="_blank" rel="noopener">View source</a>
-    <a class="pill lime big" href="/signin">Start free <svg><use href="#i-ne"/></svg></a>
-    <a class="pill outline big" href="#workflow">See how it works <svg><use href="#i-play"/></svg></a>
-  </div>
   <div class="ca-bar" id="ca-bar" data-state="soon">
     <span class="ca-tag mono">CA</span>
     <span class="ca-chain mono" id="ca-chain" hidden></span>
@@ -80,7 +75,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
       <span id="ca-copy-label">Copy</span>
     </button>
-    <a class="ca-buy" id="ca-buy" href="#" hidden>Buy<span class="ca-buy-on"> on Pons</span> <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+    <a class="ca-buy" id="ca-buy" href="#" target="_blank" rel="noopener noreferrer" hidden>Buy<span class="ca-buy-on"></span> <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+  </div>
+  <div class="hero-ctas">
+    <a class="pill green big" href="https://github.com/kavaloxyz/kavalo" target="_blank" rel="noopener">View source</a>
+    <a class="pill lime big" href="/signin">Start free <svg><use href="#i-ne"/></svg></a>
+    <a class="pill outline big" href="#workflow">See how it works <svg><use href="#i-play"/></svg></a>
   </div>
 
   <div class="tray-back"></div>
@@ -419,7 +419,7 @@
   </footer>
 </section>
 
-<script src="landing.js"></script>
+<script src="landing.js?v=13"></script>
 <script type="module" src="scene3d.js"></script>
 </body>
 </html>
