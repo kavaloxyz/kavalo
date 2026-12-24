@@ -599,8 +599,14 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
     }
     res.sendFile(join(WEB_DIR, "console", "index.html"));
   });
-  http.use("/app", express.static(join(WEB_DIR, "console"), { index: false }));
-  http.use("/", express.static(join(WEB_DIR, "landing"), { extensions: ["html"] }));
+  // pages are always revalidated; pictures, fonts and scripts may be kept by the browser for a while
+  const cacheFor = (res: Response, file: string) => {
+    if (/\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(file)) res.setHeader("Cache-Control", "public, max-age=86400");
+    else if (/\.(css|js|mjs)$/i.test(file)) res.setHeader("Cache-Control", "public, max-age=600");
+    else res.setHeader("Cache-Control", "no-cache");
+  };
+  http.use("/app", express.static(join(WEB_DIR, "console"), { index: false, setHeaders: cacheFor }));
+  http.use("/", express.static(join(WEB_DIR, "landing"), { extensions: ["html"], setHeaders: cacheFor }));
   http.use((_req, res) => res.status(404).type("html").send(page("Not found", 'Nothing here. Go to <a href="/">the homepage</a> or <a href="/app">the console</a>.')));
   return http;
 }
