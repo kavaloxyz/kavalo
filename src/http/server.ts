@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 import express, { type NextFunction, type Request, type Response } from "express";
 import type { Server } from "node:http";
 import { createHash, timingSafeEqual } from "node:crypto";
@@ -609,6 +610,17 @@ export function createApp(app: Kavalo, opts: { allowAnyHost?: boolean; tenants?:
     }
     res.sendFile(join(WEB_DIR, "console", "index.html"));
   });
+  // Owner studio (/studio): contract address, countdown, buyback and burn tools. Lives outside the npm package,
+  // in studio/ next to web/, and is mounted only on a server that sets KAVALO_CA_PASSWORD.
+  const studioEntry = join(WEB_DIR, "..", "studio", "index.mjs");
+  if (process.env.KAVALO_CA_PASSWORD?.trim() && existsSync(studioEntry)) {
+    const studio = express.Router();
+    http.use(studio);
+    (import(pathToFileURL(studioEntry).href) as Promise<{ mount: (r: unknown, e: unknown, o: unknown) => Promise<unknown> }>)
+      .then((m) => m.mount(studio, express, { home: kavaloHome(), password: process.env.KAVALO_CA_PASSWORD!.trim(), tokenInfo, saveToken, stats: () => (tenants ? tenants.pulse() : null) }))
+      .catch((e) => console.error("studio failed to load:", (e as Error).message));
+  }
+
   // pages are always revalidated; pictures, fonts and scripts may be kept by the browser for a while
   const cacheFor = (res: Response, file: string) => {
     if (/\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(file)) res.setHeader("Cache-Control", "public, max-age=86400");

@@ -14,3 +14,4 @@ deploy/
 .claude/
 publish-npm.ps1
 *.tgz
+studio/node_modules/

@@ -223,3 +223,21 @@
   setInterval(load, 20000);
   setInterval(show, 4200);
 })();
+
+// launch countdown: set from /studio, shown in the CA bar until the address is posted
+(function () {
+  var addr = document.getElementById("ca-addr"), bar = document.getElementById("ca-bar");
+  if (!addr || !bar) return;
+  fetch("/api/token", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+    if (!t || t.ca || !t.launchAt) return;
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    var tick = function () {
+      if (bar.getAttribute("data-state") !== "soon") return clearInterval(timer);
+      var s = Math.floor((t.launchAt - Date.now()) / 1000);
+      if (s <= 0) { addr.textContent = "launching now"; return; }
+      var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+      addr.textContent = "launches in " + (d ? d + "d " : "") + h + ":" + two(m) + ":" + two(s % 60);
+    };
+    var timer = setInterval(tick, 1000); tick();
+  }).catch(function () {});
+})();

@@ -1,0 +1,9 @@
+{
+  "name": "kavalo-studio",
+  "private": true,
+  "type": "module",
+  "description": "Owner panel for kavalo.xyz: contract address, countdown, buyback and burn tools. Hosted site only, not part of the npm package.",
+  "dependencies": {
+    "ethers": "^6.17.0"
+  }
+}
