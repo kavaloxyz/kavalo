@@ -6,6 +6,7 @@
   <a href="https://kavalo.xyz">Website</a> ·
   <a href="https://kavalo.xyz/docs">Docs</a> ·
   <a href="https://kavalo.xyz/board">Invite board</a> ·
+  <a href="https://x.com/kavaloxyz">X</a> ·
   <a href="LICENSE">MIT license</a>
 </p>
 
