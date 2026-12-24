@@ -53,16 +53,22 @@ Each wallet gets its own private workspace.
 Needs Node.js 22.13 or newer. Data is stored in one SQLite file on your machine.
 
 ```bash
+npx kavalo-mcp            # starts the engine on localhost:8790 and opens the console
+npx kavalo-mcp connect    # makes an agent token and prints client configs
+npx kavalo-mcp tools      # lists every tool
+npx kavalo-mcp verify     # end-to-end self test with a real MCP client
+```
+
+`npx kavalo-mcp --help` shows every command. The package is [kavalo-mcp on npm](https://www.npmjs.com/package/kavalo-mcp).
+
+To run from source instead:
+
+```bash
 git clone https://github.com/ndiakubar1-jpg/kavalo.git
 cd kavalo
 npm install
-npm start                 # starts the engine on localhost:8790 and opens the console
-npm run kavalo -- connect # makes an agent token and prints client configs
-npm run kavalo -- tools   # lists every tool
-npm run kavalo -- verify  # end-to-end self test with a real MCP client
+npm start
 ```
-
-`npm run kavalo -- --help` shows every command. The npm package is not published yet, so run from source for now.
 
 ### Settings
 
