@@ -1,0 +1,58 @@
+{
+  "name": "kavalo-mcp",
+  "version": "0.1.0",
+  "description": "The Kavalo workspace engine: projects, tasks, sprints, canvas, meetings and telemetry that your AI agents drive over MCP, on your own machine.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "kavalo": "dist/cli/main.js",
+    "kavalo-mcp": "dist/cli/main.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/cli/main.ts start --no-open",
+    "start": "tsx src/cli/main.ts start",
+    "kavalo": "tsx src/cli/main.ts",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "verify": "tsx src/cli/main.ts verify",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && npm run build:wc",
+    "build:wc": "esbuild web/vendor-src/walletconnect.js --bundle --minify --format=iife --target=es2020 --outfile=web/landing/vendor/walletconnect.js"
+  },
+  "files": [
+    "dist",
+    "web",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-agents",
+    "project-management",
+    "claude",
+    "kanban",
+    "sprints"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@noble/curves": "^2.5.1",
+    "@noble/hashes": "^2.5.1",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@walletconnect/ethereum-provider": "^2.26.2",
+    "@walletconnect/modal": "^2.7.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

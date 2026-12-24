@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy · Kavalo</title>
+<meta name="description" content="What Kavalo stores, why, where it goes and how to delete it." />
+<link rel="icon" href="/img/logo-64.png" type="image/png" />
+<link rel="stylesheet" href="legal.css" />
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/img/logo-64.png" alt="" />Kavalo</a><nav><a href="/terms">Terms</a><a href="/docs">Docs</a><a href="#">GitHub</a></nav></header>
+<main>
+  <p class="kicker">LEGAL · LAST UPDATED 21 DECEMBER 2026</p>
+  <h1>Privacy Policy</h1>
+  <p class="lead">Kavalo is a small open-source project run at kavalo.xyz. This page says plainly what the hosted service keeps about you. The code that does all of this is public on <a href="#">GitHub</a>, so you can check it.</p>
+
+  <h2>What we store</h2>
+  <ul>
+    <li><b>Your wallet address.</b> It is your account. We never see your private key or seed phrase, and signing in never asks for a transaction or token approval.</li>
+    <li><b>Your workspace.</b> Everything you or your agents put in it: projects, tasks, comments, sprints, canvas screens, meetings, automations, webhooks and the activity log. Each wallet's workspace is a separate database file.</li>
+    <li><b>Sign-in sessions.</b> A random session id in a cookie (<code>cad_session</code>, HttpOnly, Secure). We store only a hash of it. It lasts 30 days or until you sign out.</li>
+    <li><b>Agent tokens.</b> Stored as hashes; the full token is shown to you once.</li>
+    <li><b>AI usage counts.</b> How many assistant calls and tokens each workspace used per day, to keep costs in check. Not the content of your messages.</li>
+    <li><b>Team access.</b> Wallet addresses you add as teammates.</li>
+  </ul>
+  <p>We do not use analytics, advertising trackers or third-party cookies. We do not sell or share your data.</p>
+
+  <h2>Where data goes</h2>
+  <ul>
+    <li><b>The AI assistant</b> sends your message, the conversation so far and the workspace data it looks up to Anthropic's Claude API to produce an answer. Anthropic processes it under its own terms. Conversations are kept in the server's memory for up to two hours and are not written to disk.</li>
+    <li><b>Webhooks you create</b> send events to the URLs you choose.</li>
+    <li><b>Fonts</b> on the website load from Google Fonts, which sees your IP address when your browser fetches them.</li>
+  </ul>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>Your workspace stays until you delete your account.</li>
+    <li>Daily backups of all databases are kept for 14 days, then removed. A deleted account disappears from backups within 14 days.</li>
+    <li>For rate limiting, the server remembers IP addresses of recent sign-in attempts in memory for about 10 minutes.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li><b>Export</b> your workspace any time: Console → Settings → Export workspace.</li>
+    <li><b>Delete</b> your account and workspace: Console → Settings → Delete my account. It takes effect immediately.</li>
+    <li><b>Self-host</b> instead: Kavalo is MIT-licensed and runs on your own computer with <code>npx kavalo-mcp</code>, so your data never leaves it.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Questions or requests: open an issue on <a href="#">GitHub</a> or write to <a href="mailto:hello@kavalo.xyz">hello@kavalo.xyz</a>.</p>
+</main>
+<footer>KAVALO · OPEN SOURCE UNDER MIT</footer>
+</body>
+</html>

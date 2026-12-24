@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CA admin · Kavalo</title>
+<link rel="icon" href="/img/logo-64.png">
+<style>
+  :root { --bg: #f4f5ec; --ink: #16181a; --muted: #6b6e70; --line: #dcddd2; --lime: #e3f58c; --green: #1f5f45; --red: #c93b3b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); background-image: linear-gradient(#e6e7dc 1px, transparent 1px), linear-gradient(90deg, #e6e7dc 1px, transparent 1px); background-size: 44px 44px; font: 16px/1.5 Inter, system-ui, sans-serif; color: var(--ink); }
+  main { width: 100%; max-width: 460px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 32px; box-shadow: 0 12px 40px rgba(22,24,26,.06); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .brand img { width: 32px; height: 32px; }
+  h1 { font: 400 40px/1.1 "Instrument Serif", Georgia, serif; margin: 24px 0 4px; }
+  p.sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 6px; }
+  input { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; font: 15px "JetBrains Mono", ui-monospace, monospace; background: #fbfbf7; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+  input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(227,245,140,.9); }
+  .row { display: flex; gap: 10px; margin-top: 24px; }
+  button { height: 48px; border-radius: 999px; border: 1px solid var(--ink); padding: 0 22px; font: 600 15px Inter, sans-serif; cursor: pointer; transition: transform .12s, background .15s, opacity .15s; }
+  button:active { transform: scale(.97); }
+  button:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .primary { background: var(--ink); color: #fff; flex: 1; }
+  .primary:hover:not(:disabled) { background: #2a2d30; }
+  .ghost { background: #fff; color: var(--ink); }
+  .ghost:hover:not(:disabled) { background: #f1f2ea; }
+  .now { margin-top: 24px; padding: 14px 16px; border-radius: 12px; background: #f4f5ec; font-size: 14px; }
+  .now b { display: block; font: 500 14px "JetBrains Mono", monospace; word-break: break-all; margin-top: 2px; }
+  .msg { min-height: 22px; margin-top: 14px; font-size: 14px; }
+  .msg.err { color: var(--red); } .msg.ok { color: var(--green); }
+  [hidden] { display: none !important; }
+  a { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="/img/logo-64.png" alt="">Kavalo</div>
+  <h1>Post the CA</h1>
+  <p class="sub">The address shows up in the bar on <a href="/" target="_blank" rel="noopener">kavalo.xyz</a> right after you save.</p>
+
+  <form id="unlock">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required autofocus>
+    <div class="row"><button class="primary" type="submit">Unlock</button></div>
+  </form>
+
+  <form id="edit" hidden>
+    <div class="now">Live now<b id="now">—</b></div>
+    <label for="ca">Contract address</label>
+    <input id="ca" type="text" spellcheck="false" autocomplete="off" placeholder="Paste the CA">
+    <label for="chain">Chain <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+    <input id="chain" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. Robinhood Chain">
+    <label for="buy">Buy link <span style="font-weight:400;color:var(--muted)">(optional, shows a Buy button)</span></label>
+    <input id="buy" type="url" spellcheck="false" autocomplete="off" placeholder="https://…">
+    <div class="row">
+      <button class="primary" type="submit" id="save">Save CA</button>
+      <button class="ghost" type="button" id="clear">Clear</button>
+    </div>
+  </form>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let password = "";
+const say = (text, kind) => { $("msg").textContent = text; $("msg").className = "msg " + (kind || ""); };
+const show = (t) => { $("now").textContent = t && t.ca ? t.ca + (t.chain ? "  ·  " + t.chain : "") : "coming soon (no CA yet)"; };
+async function send(body) {
+  const r = await fetch("/api/admin/token", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password, ...body }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.message || "Something went wrong.");
+  return j;
+}
+$("unlock").onsubmit = async (e) => {
+  e.preventDefault();
+  password = $("pw").value;
+  const b = e.submitter; b.disabled = true; say("Checking…");
+  try {
+    const j = await send({ check: true });
+    $("unlock").hidden = true; $("edit").hidden = false; show(j.token);
+    if (j.token) { $("ca").value = j.token.ca; $("chain").value = j.token.chain || ""; $("buy").value = j.token.buy || ""; }
+    $("ca").focus(); say("");
+  } catch (err) { say(err.message, "err"); $("pw").select(); }
+  b.disabled = false;
+};
+$("edit").onsubmit = async (e) => {
+  e.preventDefault();
+  if (!$("ca").value.trim()) return say("Paste a contract address first, or use Clear.", "err");
+  $("save").disabled = true; say("Saving…");
+  try { const j = await send({ ca: $("ca").value, chain: $("chain").value, buy: $("buy").value }); show(j.token); say("Saved. It is live on the site now ✓", "ok"); }
+  catch (err) { say(err.message, "err"); }
+  $("save").disabled = false;
+};
+$("clear").onclick = async () => {
+  $("clear").disabled = true; say("Clearing…");
+  try { const j = await send({ ca: "" }); show(j.token); $("ca").value = ""; $("chain").value = ""; $("buy").value = ""; say("Cleared. The site shows “coming soon” again.", "ok"); }
+  catch (err) { say(err.message, "err"); }
+  $("clear").disabled = false;
+};
+</script>
+</body></html>

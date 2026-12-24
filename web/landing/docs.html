@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Docs — kavalo-mcp</title>
+<meta name="description" content="kavalo-mcp: a local MCP engine for the Kavalo workspace. Quick start, client configs and the live tool list." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kavalo" />
+<meta property="og:title" content="Kavalo docs — connect your AI agents over MCP" />
+<meta property="og:description" content="kavalo-mcp: a local MCP engine for the Kavalo workspace. Quick start, client configs and the live tool list." />
+<meta property="og:url" content="https://kavalo.xyz/docs" />
+<meta property="og:image" content="https://kavalo.xyz/img/og.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://kavalo.xyz/img/og.png" />
+<link rel="icon" href="/img/logo-64.png" type="image/png" />
+<link rel="apple-touch-icon" href="/img/logo-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="landing.css" />
+<link rel="stylesheet" href="docs.css" />
+</head>
+<body class="docs">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="0 0 32 32"><clipPath id="c-logo"><rect width="32" height="32" rx="8"/></clipPath><image href="/img/logo-180.png" width="32" height="32" clip-path="url(#c-logo)"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol><symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-underline" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M3 9c60-5 160-7 290-3M20 16c70-4 140-5 230-3" fill="none" stroke="#f2b10b" stroke-width="3.2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="d-nav">
+  <a class="brand" href="/"><svg><use href="#i-logo"/></svg><span>Kavalo</span></a>
+  <span class="avail"><i></i>Docs · kavalo-mcp</span>
+  <nav class="d-links"><a href="#start">Quick start</a><a href="#connect">Connect</a><a href="#tools">Tools</a><a href="#cli">CLI</a><a href="#security">Security</a><a class="gh-link" href="#" aria-label="kavalo-mcp on npm">npm</a><a class="gh-link" href="#" aria-label="Kavalo on GitHub"><svg><use href="#i-gh"/></svg>GitHub</a><a class="gh-link" href="#" aria-label="Kavalo on X"><svg><use href="#i-x"/></svg></a></nav>
+  <a class="pill lime" href="/signin">Open console <svg><use href="#i-ne"/></svg></a>
+</header>
+
+<main class="d-main">
+  <aside class="d-side mono">
+    <div class="d-side-label">ON THIS PAGE</div>
+    <a href="#what">What it is</a><a href="#start">Quick start</a><a href="#connect">Connect a client</a><a href="#tools">Tools</a><a href="#cli">CLI</a><a href="#security">Security</a>
+  </aside>
+
+  <article class="d-body">
+    <div class="d-kicker mono">DOCS / KAVALO-MCP</div>
+    <h1 class="h-serif">The Kavalo workspace,<br />driven by <span class="ul"><em>your agents</em><svg><use href="#i-underline"/></svg></span>.</h1>
+
+    <section id="what">
+      <h2>What it is</h2>
+      <p><code>kavalo-mcp</code> is a local MCP engine for the Kavalo workspace. It runs on your own machine and gives any MCP client one endpoint to work with <b>projects, tasks, sprints, canvas screens, meetings and telemetry</b>. Risky changes wait for your <b>approval</b> in the console, every call lands on the <b>audit trail</b>, and <b>webhooks</b> tell the rest of your stack what changed.</p>
+      <div class="d-grid">
+        <div class="d-card c-lime"><b>Projects &amp; tasks</b><span>Boards, priorities, estimates, dependencies, checklists, comments.</span></div>
+        <div class="d-card c-peach"><b>Sprints &amp; telemetry</b><span>Velocity, burndown, cycle time and productivity trend.</span></div>
+        <div class="d-card c-sky"><b>Approvals &amp; audit</b><span>Agents ask, you decide. Every action recorded.</span></div>
+        <div class="d-card c-lilac"><b>Webhooks &amp; API</b><span>Signed outgoing events and a REST API next to MCP.</span></div>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>Quick start</h2>
+      <p>Needs Node.js 22.13 or newer.</p>
+      <pre><code>npx kavalo-mcp</code></pre>
+      <p>The package is <a href="#">kavalo-mcp on npm</a>; the source is on <a href="#">GitHub</a>. Run it on your own machine and the engine starts on <code>http://localhost:8790</code> and opens the console, already signed in. The hosted workspace at this site works the same way: the configs below already point at it.</p>
+    </section>
+
+    <section id="connect">
+      <h2>Connect a client</h2>
+      <p>In a second terminal, make a token and print ready-to-paste configs:</p>
+      <pre><code>npx kavalo-mcp connect</code></pre>
+      <div class="d-tabs" role="tablist">
+        <button class="on" data-cfg="claude">Claude Code</button><button data-cfg="cursor">Cursor</button><button data-cfg="desktop">Claude Desktop</button><button data-cfg="vscode">VS Code</button>
+      </div>
+      <pre class="cfg" data-cfg="claude"><code>claude mcp add --transport http kavalo http://localhost:8790/mcp --header "Authorization: Bearer &lt;token&gt;"</code></pre>
+      <pre class="cfg" data-cfg="cursor" hidden><code>// ~/.cursor/mcp.json
+{ "mcpServers": { "kavalo": { "url": "http://localhost:8790/mcp", "headers": { "Authorization": "Bearer &lt;token&gt;" } } } }</code></pre>
+      <pre class="cfg" data-cfg="desktop" hidden><code>// Claude Desktop: Settings → Developer → Edit config
+{ "mcpServers": { "kavalo": { "command": "npx", "args": ["-y", "mcp-remote", "http://localhost:8790/mcp", "--header", "Authorization: Bearer &lt;token&gt;"] } } }</code></pre>
+      <pre class="cfg" data-cfg="vscode" hidden><code>// .vscode/mcp.json
+{ "servers": { "kavalo": { "type": "http", "url": "http://localhost:8790/mcp", "headers": { "Authorization": "Bearer &lt;token&gt;" } } } }</code></pre>
+    </section>
+
+    <section id="tools">
+      <h2>Tools</h2>
+      <p>The list below is read live from the running engine.</p>
+      <div id="tool-list"><div class="d-empty">Loading tools…</div></div>
+    </section>
+
+    <section id="cli">
+      <h2>CLI</h2>
+      <table class="d-table">
+        <tr><td><code>kavalo [start]</code></td><td>Start the engine and open the console</td></tr>
+        <tr><td><code>kavalo open</code></td><td>Open the console again, signed in</td></tr>
+        <tr><td><code>kavalo connect</code></td><td>Make a token and print client configs</td></tr>
+        <tr><td><code>kavalo token</code></td><td>Create, list or revoke API tokens</td></tr>
+        <tr><td><code>kavalo doctor</code></td><td>Check Node, port, data folder and database</td></tr>
+        <tr><td><code>kavalo verify</code></td><td>End-to-end check with a real MCP client; prints PASS or FAIL</td></tr>
+      </table>
+    </section>
+
+    <section id="security">
+      <h2>Security</h2>
+      <ul>
+        <li>Listens on <b>127.0.0.1 only</b> and refuses requests addressed to other host names (DNS rebinding).</li>
+        <li>Tokens are stored hashed and can be revoked in the console.</li>
+        <li>Destructive or wide changes wait for a person to approve them.</li>
+        <li>Outgoing webhooks are signed with HMAC-SHA256.</li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer class="d-foot mono">CRAFTED WITH CARE <i>·</i> MADE FOR PRODUCT TEAMS <i>·</i> HELLO@KAVALO.XYZ</footer>
+
+<script>
+(() => {
+  // configs point at whichever host serves this page (localhost or the hosted site)
+  if (location.protocol.startsWith("http")) document.querySelectorAll("pre.cfg code").forEach((c) => { c.textContent = c.textContent.split("http://localhost:8790").join(location.origin); });
+
+  // client config tabs
+  document.querySelectorAll(".d-tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".d-tabs button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("pre.cfg").forEach((p) => { p.hidden = p.dataset.cfg !== b.dataset.cfg; });
+  }));
+
+  // live tool list from the engine
+  const box = document.getElementById("tool-list");
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  fetch("/api/v1/meta/tools", { headers: { accept: "application/json" } })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((tools) => {
+      if (!Array.isArray(tools) || !tools.length) throw new Error("empty");
+      const groups = {};
+      tools.forEach((t) => (groups[t.group || "Other"] ||= []).push(t));
+      box.innerHTML = Object.entries(groups).map(([g, list]) => `
+        <h3 class="d-group mono">${esc(g).toUpperCase()} <span>${list.length}</span></h3>
+        <table class="d-table tools">${list.map((t) => `
+          <tr><td><code>${esc(t.name)}</code>${t.readOnly ? '<em class="ro">read</em>' : '<em class="rw">write</em>'}</td><td>${esc(t.description)}</td></tr>`).join("")}
+        </table>`).join("");
+    })
+    .catch(() => {
+      box.innerHTML = '<div class="d-empty">Start the engine to see the live tool list: <code>npx kavalo-mcp</code>, then reload this page from <code>http://localhost:8790/docs</code>.</div>';
+    });
+})();
+</script>
+</body>
+</html>

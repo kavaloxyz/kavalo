@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kavalo — Build software that gets out of your way</title>
+<meta name="description" content="Kavalo unites interface design, team workflows, and AI automation in one calm, high-craft product workspace." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kavalo" />
+<meta property="og:title" content="Kavalo — Build software that gets out of your way" />
+<meta property="og:description" content="Kavalo unites interface design, team workflows, and AI automation in one calm, high-craft product workspace." />
+<meta property="og:url" content="https://kavalo.xyz/" />
+<meta property="og:image" content="https://kavalo.xyz/img/og.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://kavalo.xyz/img/og.png" />
+<link rel="icon" href="/img/logo-64.png" type="image/png" />
+<link rel="apple-touch-icon" href="/img/logo-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 32 32"><clipPath id="c-logo"><rect width="32" height="32" rx="8"/></clipPath><image href="/img/logo-180.png" width="32" height="32" clip-path="url(#c-logo)"/></symbol>
+    <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.6L19.5 10l-5.7 1.6L12 17l-1.8-5.4L4.5 10l5.7-1.4zM19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-underline" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M3 9c60-5 160-7 290-3M20 16c70-4 140-5 230-3" fill="none" stroke="#f2b10b" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="top">
+  <a class="brand" href="#top"><svg><use href="#i-logo"/></svg><span>Kavalo</span></a>
+  <span class="avail"><i></i>Available for teams</span>
+  <nav class="nav-pill">
+    <a href="#philosophy">Works</a><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#ecosystem">Ecosystem</a><a href="#pricing">Pricing</a><a href="docs">Docs</a><a class="gh-link" href="#" aria-label="Kavalo on GitHub"><svg><use href="#i-gh"/></svg>GitHub</a><a class="gh-link x-link" href="#" aria-label="Kavalo on X"><svg><use href="#i-x"/></svg></a>
+  </nav>
+  <div class="nav-right">
+    <a class="pill outline" href="mailto:hello@kavalo.xyz">hello@kavalo.xyz</a>
+    <a class="pill lime" href="/signin">Start free <svg><use href="#i-ne"/></svg></a>
+    <a class="pill green" href="/signin">Sign in</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="sec hero">
+  <div class="sky sky-hero"></div>
+  <img class="knight k-l" src="img/knight.jpg" alt="" />
+  <img class="knight k-r" src="img/knight.jpg" alt="" />
+  <div class="dot-glow" style="left:80rem;top:13.5rem"></div>
+  <div class="hand" style="left:33.5rem;top:14.6rem;transform:rotate(-7deg)">craft every detail</div>
+  <svg class="hand-arrow" style="left:38.2rem;top:18.6rem;width:5.4rem;height:4.6rem" viewBox="0 0 60 50"><path d="M8 3c-2 18 10 34 42 40M42 36l8 7-10 3" /></svg>
+  <div class="mono kicker" style="top:17.4rem">KAVALO WORKSPACE · PREVIEW</div>
+  <h1 class="h-serif hero-title">Build software that<br /><em>gets out of</em> <span class="ul">your way.<svg><use href="#i-underline"/></svg></span></h1>
+  <p class="hero-sub">Kavalo unites interface design, team workflows, and AI automation<br />in one calm, high-craft product workspace.</p>
+  <div class="hand" style="left:117rem;top:40.6rem;transform:rotate(3deg)">ship calmly</div>
+  <svg class="hand-arrow" style="left:116rem;top:34.6rem;width:5rem;height:5.6rem" viewBox="0 0 50 56"><path d="M44 54C46 30 30 10 6 4M14 1L5 4l6 8" /></svg>
+  <div class="hero-ctas">
+    <a class="pill green big" href="#">View source</a>
+    <a class="pill lime big" href="/signin">Start free <svg><use href="#i-ne"/></svg></a>
+    <a class="pill outline big" href="#workflow">See how it works <svg><use href="#i-play"/></svg></a>
+  </div>
+  <div class="ca-bar" id="ca-bar" data-state="soon">
+    <span class="ca-tag mono">CA</span>
+    <span class="ca-chain mono" id="ca-chain" hidden></span>
+    <code class="ca-addr" id="ca-addr" title="Contract address">coming soon</code>
+    <button class="ca-copy" id="ca-copy" type="button" aria-label="Copy contract address" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+      <span id="ca-copy-label">Copy</span>
+    </button>
+    <a class="ca-buy" id="ca-buy" href="#" hidden>Buy<span class="ca-buy-on"> on Pons</span> <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+  </div>
+
+  <div class="tray-back"></div>
+  <div class="sheets"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+
+  <!-- hero dashboard -->
+  <div class="hd">
+    <div class="hd-tabs">
+      <span class="hd-tab dark"><b>+</b> <span class="mono">PROJECT 01</span> <span class="slash">/</span> Mobile App</span>
+      <span class="hd-tab yellow"><b>+</b> <span class="mono">PROJECT 02</span> <span class="slash">/</span> Design System</span>
+    </div>
+    <div class="hd-head"><span>Good evening, Maya Lin</span><span class="blue-btn sm">✓ Tame Dashboard Task</span></div>
+    <div class="hd-body">
+      <div class="hd-col">
+        <div class="card mini">
+          <div class="c-title">Tasks Completed</div>
+          <div class="c-num"><b data-count="1245">1,245</b><span class="chip-g">+27%</span></div>
+          <div class="c-sub">1997 last month</div>
+          <svg class="spark" viewBox="0 0 70 24"><path d="M1 20l4-3 3 2 4-5 3 3 4-6 3 4 4-3 3 2 4-6 3 3 4-2 3 2 4-5 3 3 4-4 4 1 3-3" fill="none" stroke="#f4eedc" stroke-width="1.2"/></svg>
+        </div>
+        <div class="card mini">
+          <div class="c-title">Active Projects</div>
+          <div class="c-num"><b>24</b><span class="chip-g">+12%</span></div>
+          <div class="ticks"></div>
+        </div>
+      </div>
+      <div class="card hd-trend">
+        <div class="t-head"><span class="c-title">Productivity Trend</span><span class="sel">This Months ⌄</span></div>
+        <div class="t-legend"><span><i class="b"></i>Completed</span><span><i class="y"></i>Create</span><span class="t-right"><b>1,245</b> <span class="chip-g">+27%</span> Increase our productivity trend</span></div>
+        <div class="bars" data-bars="hero"></div>
+      </div>
+      <div class="card ai-card">
+        <div class="ai-top"><span><svg><use href="#i-spark"/></svg> AI Assistant</span><b>+</b></div>
+        <div class="ai-q">Maya, how can I help you this morning?</div>
+        <span class="ai-chip">Suggestion workflow</span>
+        <span class="ai-chip">What the item should we reduce?</span>
+        <span class="ai-chip">How to increase workflow next week?</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tray-front"><div></div></div>
+  <figure class="pol" style="left:18.6rem;top:64.4rem;width:14.6rem;transform:rotate(-6deg)"><i class="tape t1"></i><i class="tape t2"></i><img src="img/photo-1.jpg" alt="" /><figcaption>studio desk</figcaption></figure>
+  <span class="sticker yellow" style="left:128.2rem;top:67.6rem;transform:rotate(-8deg)">Interaction</span>
+  <span class="sticker green" style="left:131rem;top:73rem;transform:rotate(7deg)">Prototyping</span>
+</section>
+
+<!-- ===================== 01 PHILOSOPHY ===================== -->
+<section class="sec philosophy" id="philosophy">
+  <div class="sec-label mono">01 / PHILOSOPHY &amp; VALUE</div>
+  <div class="sky sky-philo"></div>
+  <div class="pill-label" style="left:26.6rem;top:19.8rem"><i class="rdot"></i><span class="mono">WHY KAVALO</span></div>
+  <h2 class="h-serif ph-title">Made for teams who<br />sweat the <span class="ul"><em>small details</em><svg><use href="#i-underline"/></svg></span>.</h2>
+  <p class="ph-text">Most product tools add clutter, broken handoffs, and noisy status meetings. Kavalo replaces fragmented apps with one calm, high-craft workspace.</p>
+  <figure class="pol" style="left:27.2rem;top:50.6rem;width:16.6rem;transform:rotate(-5deg)"><i class="tape t1"></i><i class="tape t2"></i><img src="img/photo-4.jpg" alt="" /><figcaption>Chicago studio</figcaption></figure>
+  <div class="hand" style="left:47.2rem;top:52.8rem">real craft</div>
+  <svg class="hand-arrow" style="left:44.6rem;top:55.4rem;width:4.6rem;height:3.4rem" viewBox="0 0 46 34"><path d="M43 3c-2 14-14 24-36 26M14 22l-7 7 9 3" /></svg>
+  <div class="tags" style="left:45.7rem;top:61rem">
+    <span class="tag-y">Interaction Design</span><span class="tag-g">Prototyping</span>
+    <span class="tag-p">User Research</span><span class="tag-b">Motion Design</span>
+  </div>
+
+  <div class="ph-cards">
+    <div class="folder f-dark-peach">
+      <span class="ftab mono">01</span>
+      <div class="fbody">
+        <div class="fb-copy"><h3>Design to code, zero friction</h3><p>Live components stay synced with production code without manual redlines.</p></div>
+        <div class="wbox w-buttons">
+          <div class="wb-grid"><span class="b-dark">Button</span><span class="b-out">Button</span><span class="b-blue">Button</span><span class="b-yel">Button</span><span class="b-grn">Text</span><span class="b-out">State</span></div>
+          <div class="wb-skel"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder f-navy-lilac">
+      <span class="ftab mono">02</span>
+      <div class="fbody">
+        <div class="fb-copy"><h3>AI that handles edge cases</h3><p>Quiet automations draft specs, flag missing states, and summarize reviews.</p></div>
+        <div class="wbox w-ai">
+          <span class="blue-btn xs"><svg><use href="#i-spark"/></svg> Summarize sprint review</span>
+          <div class="chk on"><i>✓</i><b></b></div>
+          <div class="chk"><i></i><b></b></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder f-green-lime">
+      <span class="ftab mono">03</span>
+      <div class="fbody">
+        <div class="fb-copy"><h3>One live source of truth</h3><p>Tasks, design files, and team metrics update together in real time.</p></div>
+        <div class="wbox w-sync">
+          <div><b data-count="0">0</b><span>Team in sync</span></div>
+          <svg viewBox="0 0 64 32"><path d="M2 28c6-2 8-10 14-8s6 8 12 4 8-14 14-12 8 6 12-2 6-8 8-8" fill="none" stroke="#f2b10b" stroke-width="2" stroke-linecap="round"/><circle cx="62" cy="3" r="2.6" fill="#f2b10b"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backing mono"><i></i><span>WORKS WITH YOUR AI TOOLS AND WALLETS</span><i></i></div>
+  <div class="logos works-with">
+    <span>Claude Code</span><span>Cursor</span><span>VS Code</span><span>Claude Desktop</span><span>Any MCP client</span><span>MetaMask · Rabby · OKX</span>
+  </div>
+  <div class="quotes">
+    <span class="q-peach"><img src="img/face-3.jpg" alt="" />For design leads — screens that check their own states</span>
+    <span class="q-lime"><img src="img/face-2.jpg" alt="" />For founders — sprints planned with your AI agent</span>
+    <span class="q-lilac"><img src="img/face-4.jpg" alt="" />For product teams — one board for people and agents</span>
+    <span class="q-yellow"><img src="img/face-1.jpg" alt="" />For builders — open source, self-host in one command</span>
+  </div>
+</section>
+
+<!-- ===================== 02 CAPABILITIES ===================== -->
+<section class="sec capabilities" id="features">
+  <div class="sec-label mono">02 / CORE CAPABILITIES</div>
+  <div class="sky sky-cap"></div>
+  <div class="pill-label" style="left:73.2rem;top:15.4rem"><i class="rdot"></i><span class="mono">WHAT IT DOES</span></div>
+  <h2 class="h-serif cap-title">Everything you need to<br />craft, <em>coordinate,</em> <span class="ul"><em>and ship.</em><svg><use href="#i-underline"/></svg></span></h2>
+  <div class="hand" style="left:111.5rem;top:21.5rem;transform:rotate(4deg)">all in one place</div>
+  <svg class="hand-arrow" style="left:111.6rem;top:24.6rem;width:5.6rem;height:4.8rem" viewBox="0 0 56 48"><path d="M50 3c2 18-14 34-44 40M14 36l-8 7 10 3" /></svg>
+  <p class="cap-sub">A modular product platform built to replace noisy toolchains with one calm, connected system.</p>
+
+  <div class="cap-grid">
+    <div class="folder f-dark-lime">
+      <span class="ftab mono">01 / CANVAS</span>
+      <div class="fbody">
+        <div class="fb-copy"><i class="cdot" style="background:#ffd45e"></i><h3>Live Interface Canvas</h3><p>Design responsive screens with real components, auto-layout, and live interactive states.</p></div>
+        <div class="wbox w-canvas">
+          <div class="wc-list"><span>▭ Card Header</span><span>T Primary CTA</span><span>⊞ Grid</span><div class="swatches"><i style="background:#f4eedc"></i><i style="background:#f2b10b"></i><i style="background:#c98a2b"></i><i style="background:#8a5a08"></i></div></div>
+          <div class="wc-art"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder f-yellow-peach">
+      <span class="ftab mono">02 / TASKS</span>
+      <div class="fbody">
+        <div class="fb-copy"><i class="cdot" style="background:#f2b10b"></i><h3>Integrated Task Board</h3><p>Connect tasks directly to designs so specs, reviews, and deadlines never drift apart.</p></div>
+        <div class="wbox w-tasks">
+          <div class="tr"><span>⠿ Mobile Redesign</span><em class="st-blue">In Progress</em><span class="avs"><img src="img/face-1.jpg" alt="" /><img src="img/face-2.jpg" alt="" /></span></div>
+          <div class="tr"><span>⠿ API Audit</span><em class="st-yel">Review</em><span class="avs"><img src="img/face-2.jpg" alt="" /><img src="img/face-3.jpg" alt="" /><img src="img/face-4.jpg" alt="" /></span></div>
+          <div class="tr"><span>⠿ Checkout Flow</span><em class="st-grn">Done</em><span class="bar-g"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder f-blue-sky">
+      <span class="ftab mono">03 / AI AGENTS</span>
+      <div class="fbody">
+        <div class="fb-copy"><i class="cdot" style="background:#f4eedc"></i><h3>Autonomous Workflows</h3><p>Smart background agents anticipate edge cases, write specs, and automate routine handoffs.</p></div>
+        <div class="wbox w-flow">
+          <div class="wf-head">Auto-check states</div>
+          <div class="wf-row"><span>◎ Detect</span><i></i><span>✎ Draft</span><i></i><span>⟳ Sync</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="folder f-green-lilac">
+      <span class="ftab mono">04 / TELEMETRY</span>
+      <div class="fbody">
+        <div class="fb-copy"><i class="cdot" style="background:#b77c05"></i><h3>Real-Time Analytics</h3><p>Track sprint velocity, adoption curves, and shipping health directly beside your work.</p></div>
+        <div class="wbox w-vel">
+          <div class="wv-head"><b data-count="92.7" data-dec="1" data-suffix="%">92.7%</b><span>Velocity</span><em>+18%</em></div>
+          <div class="bars small" data-bars="vel"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="pill outline doc-btn" href="docs">Explore full platform documentation <svg><use href="#i-ne"/></svg></a>
+</section>
+
+<!-- ===================== 03 PRODUCT ===================== -->
+<section class="sec product" id="workflow">
+  <div class="sec-label mono">03 / PRODUCT EXPERIENCE</div>
+  <div class="sky sky-product"></div>
+  <div class="pill-label" style="left:27.2rem;top:15.4rem"><i class="rdot"></i><span class="mono">HOW IT WORKS</span></div>
+  <h2 class="h-serif pr-title">From first sketch to<br />production in <span class="ul"><em>three steps</em><svg><use href="#i-underline"/></svg></span>.</h2>
+  <div class="hand" style="left:98rem;top:19.6rem;transform:rotate(-4deg)">takes under 5 min</div>
+  <svg class="hand-arrow" style="left:92.2rem;top:21.6rem;width:5rem;height:3.8rem" viewBox="0 0 50 38"><path d="M48 3C28 2 12 12 6 34M1 26l5 9 7-6" /></svg>
+  <div class="steps">
+    <button class="step on" data-step="0"><span class="mono">01</span> Map Flow</button>
+    <svg class="st-ar"><use href="#i-arrow"/></svg>
+    <button class="step" data-step="1"><span class="mono">02</span> Build &amp; Review</button>
+    <svg class="st-ar"><use href="#i-arrow"/></svg>
+    <button class="step" data-step="2"><span class="mono">03</span> Ship &amp; Measure</button>
+  </div>
+
+  <div class="pd">
+    <div class="pd-tabs">
+      <button class="pd-tab dark on" data-tab="0"><b>+</b> <span class="mono">PROJECT 01</span> <span class="slash">/</span> Mobile App</button>
+      <button class="pd-tab yellow" data-tab="1"><b>+</b> <span class="mono">PROJECT 02</span> <span class="slash">/</span> Design System</button>
+      <button class="pd-tab white" data-tab="2"><i></i> Live Analytics</button>
+    </div>
+    <div class="pd-head">
+      <div><div class="pd-h1">Good evening, Maya Lin</div><div class="pd-h2" id="pd-sub">Track sprints, review live designs, and automate updates.</div></div>
+      <span class="blue-btn" id="pd-review">Today’s Review — 10:30 AM</span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-left">
+        <div class="card k1">
+          <div class="c-title">Tasks Completed</div>
+          <div class="c-num"><b data-count="1245">1,245</b><span class="chip-g">+27%</span></div>
+          <div class="c-sub">1997 last month</div>
+          <svg class="spark" viewBox="0 0 84 26"><path d="M1 22l4-3 3 2 4-5 3 3 4-6 3 4 4-3 3 2 4-6 3 3 4-2 3 2 4-5 3 3 4-4 4 1 3-3 4 2 4-4 4 1 4-3" fill="none" stroke="#f4eedc" stroke-width="1.3"/></svg>
+        </div>
+        <div class="card k2">
+          <div class="c-title">Active Projects</div>
+          <div class="c-num"><b data-count="24">24</b><span class="chip-g">+12%</span></div>
+          <div class="ticks big"></div>
+        </div>
+        <div class="card k3">
+          <div class="c-title">Team Velocity</div>
+          <div class="c-num"><b data-count="86" data-suffix="%">86%</b><span class="chip-g">+9%</span></div>
+          <svg class="spark" viewBox="0 0 84 26"><defs><linearGradient id="vg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd45e" stop-opacity=".45"/><stop offset="1" stop-color="#ffd45e" stop-opacity="0"/></linearGradient></defs><path d="M1 22c14 2 22 4 34-2s18-16 32-16c6 0 10 1 16 3V26H1z" fill="url(#vg)"/><path d="M1 22c14 2 22 4 34-2s18-16 32-16c6 0 10 1 16 3" fill="none" stroke="#ffd45e" stroke-width="1.4"/></svg>
+        </div>
+      </div>
+      <div class="card pd-trend">
+        <div class="t-head"><span class="c-title">Productivity Trend</span><span class="sel">This Month ⌄</span></div>
+        <div class="t-legend"><span><i class="b"></i>Completed</span><span><i class="y"></i>Planned</span><span class="t-right"><b>1,245</b> <span class="chip-g">+27%</span> Increase our productivity trend</span></div>
+        <div class="chart">
+          <div class="yax"><span>20</span><span>15</span><span>0</span><span>0</span></div>
+          <div class="bars" data-bars="product"></div>
+          <div class="tip"><b>92.7%</b><span>Team Productivity</span></div>
+          <div class="xax"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+        </div>
+      </div>
+      <div class="pd-right">
+        <div class="card meet">
+          <div class="t-head"><span class="c-title">Meeting Scheduler</span><b class="plus">+</b></div>
+          <div class="m-row"><span>Design Review</span><span class="avs"><img src="img/face-3.jpg" alt="" /><img src="img/face-4.jpg" alt="" /><img src="img/face-1.jpg" alt="" /></span><em>Application</em></div>
+          <div class="m-row"><span>Client Sync</span><span class="avs"><img src="img/face-4.jpg" alt="" /><img src="img/face-1.jpg" alt="" /><img src="img/face-2.jpg" alt="" /></span><em>In Progress</em></div>
+        </div>
+        <div class="card ai-card big">
+          <div class="ai-top"><span><svg><use href="#i-spark"/></svg> AI Assistant</span><b>+</b></div>
+          <div class="ai-q">Ready to summarize<br />today’s sprint?</div>
+          <div class="ai-row"><span class="ai-chip">Draft release notes</span><span class="ai-chip">Flag blocked tasks</span></div>
+        </div>
+      </div>
+      <div class="card pd-table">
+        <div class="tb-title">Project Progress</div>
+        <table>
+          <thead><tr><th>Project Name</th><th>Progress</th><th>Due Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Website Redesign</td><td><span class="prog"><i style="width:85%"></i></span><em>85%</em></td><td>May 24</td><td><span class="st-blue solid">In Progress</span></td></tr>
+            <tr><td>Mobile App v3</td><td><span class="prog"><i style="width:62%"></i></span><em>62%</em></td><td>Jun 02</td><td><span class="st-yel solid">Review</span></td></tr>
+            <tr><td>Billing API</td><td><span class="prog"><i style="width:100%"></i></span><em>100%</em></td><td>May 18</td><td><span class="st-grn solid">Done</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 ECOSYSTEM ===================== -->
+<section class="sec ecosystem" id="ecosystem">
+  <div class="sec-label mono">04 / ECOSYSTEM &amp; SCALE</div>
+  <div class="pill-label" style="left:27.2rem;top:15.4rem"><i class="rdot"></i><span class="mono">INTEGRATIONS</span></div>
+  <h2 class="h-serif eco-title">Built to plug into<br />your <span class="ul"><em>existing stack</em><svg><use href="#i-underline"/></svg></span>.</h2>
+  <div class="hand" style="left:75rem;top:31rem;transform:rotate(-5deg)">zero migration pain</div>
+  <svg class="hand-arrow" style="left:69.4rem;top:33.2rem;width:4.8rem;height:4.4rem" viewBox="0 0 48 44"><path d="M46 3C26 3 10 14 7 40M1 32l6 9 7-7" /></svg>
+
+  <div class="folder f-dark-plain int-card">
+    <span class="ftab mono">01 / MCP · REST · WEBHOOKS</span>
+    <div class="fbody">
+      <div class="dashed">
+        <h3>Plug in the AI tools you already use</h3>
+        <p>Any MCP client gets 53 tools. Everything else can use the REST API or signed webhooks.</p>
+        <div class="tiles">
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#d97757"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui,sans-serif">CC</text></svg><b>Claude Code</b><span>MCP over HTTP</span><em>Ready</em></div>
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111111"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui,sans-serif">Cu</text></svg><b>Cursor</b><span>MCP config</span><em>Ready</em></div>
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#1f8ad2"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui,sans-serif">VS</text></svg><b>VS Code</b><span>MCP config</span><em>Ready</em></div>
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#b0613f"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui,sans-serif">CD</text></svg><b>Claude Desktop</b><span>via mcp-remote</span><em>Ready</em></div>
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#f4eedc"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui,sans-serif">{}</text></svg><b>REST API</b><span>Every tool</span><em>Built in</em></div>
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#1f6542"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui,sans-serif">↗</text></svg><b>Webhooks</b><span>HMAC signed</span><em>Built in</em></div>
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#3b3d3f"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui,sans-serif">&gt;_</text></svg><b>CLI</b><span>npx kavalo-mcp</span><em>Built in</em></div>
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#6b5bd2"/><text x="12" y="16.2" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui,sans-serif">Ξ</text></svg><b>Wallets</b><span>Sign-in, no gas</span><em>Built in</em></div>
+        </div>
+        <a class="api-btn" href="docs">Explore API &amp; Webhooks <svg><use href="#i-ne"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-card">
+    <div class="sc-head"><h3>Speed, security &amp; control</h3><i></i></div>
+    <div class="sc-row"><b>Human approvals</b><span>Deletes and bulk changes by agents wait for you</span></div>
+    <div class="sc-row"><b>Wallet sign-in</b><span>No passwords; every wallet gets a private workspace</span></div>
+    <div class="sc-row last"><div><b>Undo &amp; audit trail</b><span>Every agent action is recorded and reversible</span></div><span class="kbd">/</span><span class="kbd wide">Search</span></div>
+  </div>
+
+  <div class="folder f-yellow-plain metrics">
+    <span class="ftab mono">BY THE NUMBERS</span>
+    <div class="fbody">
+      <div class="mt"><b data-count="53">53</b><svg viewBox="0 0 34 24"><g fill="#f4eedc"><rect x="1" y="16" width="3" height="8"/><rect x="7" y="12" width="3" height="12"/><rect x="13" y="8" width="3" height="16"/><rect x="19" y="10" width="3" height="14"/><rect x="25" y="4" width="3" height="20"/><rect x="31" y="0" width="3" height="24"/></g></svg><span>MCP tools</span></div>
+      <div class="mt"><b data-count="0">0</b><svg viewBox="0 0 34 24"><path d="M1 20c4 0 6-8 10-8s5 6 9 4 5-12 13-14" fill="none" stroke="#f2b10b" stroke-width="2"/></svg><span>Gas to sign in</span></div>
+      <div class="mt"><b data-count="1">1</b><svg viewBox="0 0 34 24"><g fill="#f2b10b"><rect x="1" y="14" width="3" height="10"/><rect x="7" y="6" width="3" height="18"/><rect x="13" y="12" width="3" height="12"/><rect x="19" y="2" width="3" height="22"/><rect x="25" y="9" width="3" height="15"/><rect x="31" y="16" width="3" height="8"/></g></svg><span>Workspace per wallet</span></div>
+      <div class="mt"><b data-count="100" data-suffix="%">100%</b><svg viewBox="0 0 34 24"><path d="M1 22c10 0 18-2 24-8s7-10 8-12" fill="none" stroke="#f4eedc" stroke-width="1.6"/></svg><span>Open source</span></div>
+    </div>
+  </div>
+
+  <div class="quote-card">
+    <p class="h-serif"><em>“Built in the open: read every line of what you run.”</em></p>
+    <b>Kavalo on GitHub</b><span><a href="#">kavalo-mcp ↗</a></span>
+    <img src="img/photo-3.jpg" alt="" />
+  </div>
+
+  <div class="api-pills"><span class="tag-y sm">REST API</span><span class="tag-g sm">Webhooks</span><span class="tag-p sm">Custom CLI</span><span class="tag-b sm">Self-host Ready</span></div>
+</section>
+
+<!-- ===================== 05 GET STARTED + FOOTER ===================== -->
+<section class="sec final" id="get-started">
+  <div class="sec-label mono">05 / GET STARTED</div>
+  <div class="sky sky-final"></div>
+  <div class="floor3d" aria-hidden="true"><i></i></div>
+  <div class="dot-glow" style="left:80rem;top:13.5rem"></div>
+  <div class="pill-label center" style="top:19.3rem"><span class="mono">✦ READY TO BUILD</span></div>
+  <div class="hand" style="left:115rem;top:17.4rem;transform:rotate(5deg)">sweat the details <svg class="ne-h"><use href="#i-ne"/></svg></div>
+  <svg class="hand-arrow" style="left:118.4rem;top:21.4rem;width:5rem;height:4.8rem" viewBox="0 0 50 48"><path d="M46 2C46 22 34 36 6 40M14 32l-8 8 10 4" /></svg>
+  <h2 class="h-serif fin-title">Ready to build software<br />that <em>gets out of</em> <span class="ul">your way?<svg><use href="#i-underline"/></svg></span></h2>
+  <span class="sticker yellow" style="left:26rem;top:30.4rem;transform:rotate(-10deg)">Preview live</span>
+  <span class="sticker green" style="left:124.5rem;top:34.6rem;transform:rotate(7deg)">Open for teams</span>
+  <p class="fin-sub">Connect a wallet and your own workspace, AI assistant and MCP endpoint are ready in seconds.</p>
+  <div class="fin-ctas">
+    <a class="pill lime big" href="/signin">Start free <svg><use href="#i-ne"/></svg></a>
+    <a class="pill green big" href="#"><svg><use href="#i-gh"/></svg>View on GitHub</a>
+    <a class="pill outline big" href="mailto:hello@kavalo.xyz">hello@kavalo.xyz</a>
+  </div>
+  <div class="fin-note" id="pricing">Pricing: free while in preview <i>·</i> No credit card, no gas <i>·</i> MIT licensed</div>
+  <span class="studio-tab mono">KAVALO STUDIO <i>·</i> 2026</span>
+
+  <footer class="footer">
+    <div class="ft-brand">
+      <a class="brand" href="#top"><svg><use href="#i-logo"/></svg><span>Kavalo</span></a>
+      <p>The calm, high-craft workspace built<br />for modern product teams.</p>
+      <span class="status" id="sys-status"><i></i>Checking status…</span>
+      <div class="addr">Open source under the MIT license</div>
+      <div class="addr">© 2026 Kavalo</div>
+    </div>
+    <div class="ft-col"><h5 class="mono">PRODUCT</h5><a href="#features">Interface Canvas</a><a href="#features">Task Workflows</a><a href="#features">AI Assistant</a><a href="docs#tools">Insights &amp; Reports</a><a href="#pricing">Pricing</a><a href="#">Changelog</a></div>
+    <div class="ft-col"><h5 class="mono">RESOURCES</h5><a href="docs">Documentation</a><a href="docs#connect">Connect an agent</a><a href="docs#tools">Tool reference</a><a href="#">npm package</a><a href="#">README</a><a href="#">Report an issue</a></div>
+    <div class="ft-col"><h5 class="mono">PROJECT</h5><a href="#">Source code</a><a href="#">License (MIT)</a><a href="/signin">Sign in</a><a href="/board">Invite board</a><a href="mailto:hello@kavalo.xyz">Contact</a></div>
+    <div class="ft-col"><h5 class="mono">LEGAL &amp; SOCIAL</h5><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="docs#security">Security</a><a href="#">GitHub <svg><use href="#i-ne"/></svg></a><a href="#">X / Twitter <svg><use href="#i-ne"/></svg></a></div>
+    <div class="ft-bottom mono">CRAFTED WITH CARE <i>·</i> MADE FOR PRODUCT TEAMS <i>·</i> HELLO@KAVALO.XYZ</div>
+  </footer>
+</section>
+
+<script src="landing.js"></script>
+<script type="module" src="scene3d.js"></script>
+</body>
+</html>

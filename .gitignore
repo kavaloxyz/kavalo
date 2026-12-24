@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.playwright-mcp/
+*.db
+*.db-wal
+*.db-shm
+.env
+web/landing/vendor/
+.data/
+_art/
+konten-x/
+Logo Bio Banner/
+deploy/
+.claude/
