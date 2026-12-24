@@ -1,6 +1,6 @@
 {
   "name": "kavalo-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "The Kavalo workspace engine: projects, tasks, sprints, canvas, meetings and telemetry that your AI agents drive over MCP, on your own machine.",
   "type": "module",
   "engines": {
@@ -59,9 +59,9 @@
   "homepage": "https://kavalo.xyz",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ndiakubar1-jpg/kavalo.git"
+    "url": "git+https://github.com/kavaloxyz/kavalo.git"
   },
   "bugs": {
-    "url": "https://github.com/ndiakubar1-jpg/kavalo/issues"
+    "url": "https://github.com/kavaloxyz/kavalo/issues"
   }
 }

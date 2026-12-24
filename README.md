@@ -65,7 +65,7 @@ npx kavalo-mcp verify     # end-to-end self test with a real MCP client
 To run from source instead:
 
 ```bash
-git clone https://github.com/ndiakubar1-jpg/kavalo.git
+git clone https://github.com/kavaloxyz/kavalo.git
 cd kavalo
 npm install
 npm start
