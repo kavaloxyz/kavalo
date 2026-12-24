@@ -17,8 +17,9 @@
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "vitest run",
     "verify": "tsx src/cli/main.ts verify",
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && npm run build:wc",
-    "build:wc": "esbuild web/vendor-src/walletconnect.js --bundle --minify --format=iife --target=es2020 --outfile=web/landing/vendor/walletconnect.js"
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "build:wc": "esbuild web/vendor-src/walletconnect.js --bundle --minify --format=iife --target=es2020 --outfile=web/landing/vendor/walletconnect.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "files": [
     "dist",
@@ -54,5 +55,13 @@
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
+  },
+  "homepage": "https://kavalo.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ndiakubar1-jpg/kavalo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ndiakubar1-jpg/kavalo/issues"
   }
 }

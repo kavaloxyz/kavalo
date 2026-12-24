@@ -12,3 +12,5 @@ konten-x/
 Logo Bio Banner/
 deploy/
 .claude/
+publish-npm.ps1
+*.tgz
